@@ -1,657 +1,1181 @@
-
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#050814" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="LeadFlash AI" />
-  <link rel="manifest" href='data:application/manifest+json,{"name":"LeadFlash AI Command Center","short_name":"LeadFlash AI","start_url":".","display":"standalone","background_color":"#050814","theme_color":"#38bdf8","icons":[{"src":"data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230284c7%27/><text x=%2750%27 y=%2768%27 font-size=%2754%27 text-anchor=%27middle%27 fill=%27white%27>⚡</text></svg>","sizes":"512x512","type":"image/svg+xml"}]}' />
-  <title>LeadFlash AI — Autonomous 15-Second Revenue Recovery Engine</title>
+  <title>LeadFlash AI — Enterprise Speed-to-Lead &amp; Revenue Recovery Platform</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #050814;
-      --surface: rgba(15, 23, 42, 0.78);
-      --surface-solid: #0f172a;
-      --surface-2: #16213a;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --red: #f43f5e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
     body {
-      background: radial-gradient(circle at 15% 0%, rgba(56,189,248,0.14), transparent 42%),
-                  radial-gradient(circle at 85% 15%, rgba(129,140,248,0.14), transparent 45%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #060913;
+      color: #f8fafc;
     }
-    /* Navbar */
-    .navbar {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(5, 8, 20, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+    .glass-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.85) 0%, rgba(11, 15, 28, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
     }
-    .nav-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; letter-spacing: -0.3px; }
-    .brand-icon { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #0ea5e9, #6366f1); display: grid; place-items: center; font-size: 16px; box-shadow: 0 0 18px rgba(56,189,248,0.35); }
-    .live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #34d399; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); padding: 3px 9px; border-radius: 999px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; animation: pulse 1.6s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn { border: none; border-radius: 9px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; transition: transform .15s, opacity .15s, border-color .15s; }
-    .btn:active { transform: scale(0.98); }
-    .btn-ghost { background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .btn-primary { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; box-shadow: 0 4px 16px rgba(56,189,248,0.25); }
-    .btn-primary:hover { opacity: 0.92; }
-    .user-chip { display: none; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 12px; }
-    .avatar { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #818cf8); display: grid; place-items: center; font-weight: 800; color: #050814; }
-
-    /* Layout */
-    .container { max-width: 1080px; margin: 0 auto; padding: 28px 16px 80px; }
-    .hero { text-align: center; max-width: 780px; margin: 0 auto 30px; }
-    .hero h1 { font-size: clamp(30px, 5.2vw, 50px); font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin: 14px 0 14px; }
-    .hero h1 span { background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--muted); font-size: 16px; max-width: 620px; margin: 0 auto; }
-
-    /* Tabs */
-    .tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
-    .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .tab-btn.active { background: rgba(56,189,248,0.14); border-color: var(--accent); color: #fff; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    /* KPI Strip */
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; backdrop-filter: blur(10px); }
-    .kpi small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; }
-    .kpi strong { display: block; font-size: 26px; font-weight: 800; margin-top: 4px; }
-    .kpi .delta { font-size: 12px; color: var(--green); font-weight: 600; }
-
-    /* Cards & Forms */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px; backdrop-filter: blur(12px); }
-    .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .card h2 { font-size: 18px; font-weight: 800; }
-    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-    .preset { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #cbd5e1; padding: 5px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; }
-    .preset:hover { border-color: var(--accent); color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-    input, textarea, select {
-      width: 100%; background: rgba(5, 8, 20, 0.85); border: 1px solid var(--border);
-      color: var(--text); padding: 11px 12px; border-radius: 10px; font-size: 14px; outline: none;
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.18) 0%, rgba(14, 165, 233, 0.08) 40%, rgba(6, 9, 19, 0) 75%);
     }
-    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.12); }
-    textarea { min-height: 86px; resize: vertical; }
-    .msg-row { position: relative; }
-    .mic-btn {
-      position: absolute; right: 10px; bottom: 10px;
-      background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.4);
-      color: #38bdf8; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .accent-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
     }
-    .mic-btn.recording { background: rgba(244,63,94,0.22); border-color: var(--red); color: #fda4af; }
-    .check { display: flex; align-items: center; gap: 8px; margin: 12px 0 16px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
-    .check input { width: auto; }
-    .btn-launch { width: 100%; padding: 14px; font-size: 15px; font-weight: 800; border-radius: 11px; border: none; background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(56,189,248,0.28); }
-    .btn-launch:disabled { opacity: 0.6; cursor: not-allowed; }
-    .err { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.35); color: #fda4af; font-size: 13px; }
-
-    /* AI Intelligence Result */
-    .result-wrap { display: none; margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
-    .intel-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .intel-box { background: rgba(5,8,20,0.8); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-    .intel-box small { display: block; font-size: 11px; color: var(--muted); }
-    .intel-box strong { font-size: 16px; }
-    .hot { color: #fb7185; }
-    .warm { color: #fbbf24; }
-    .fast { color: #34d399; }
-
-    .channel-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .ch-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .ch-btn.active { background: var(--accent); color: #050814; border-color: var(--accent); }
-    .ch-box { background: rgba(5,8,20,0.9); border: 1px solid var(--border-glow); border-radius: 12px; padding: 16px; }
-    .ch-content { white-space: pre-wrap; font-size: 14px; color: #e2e8f0; margin-top: 8px; }
-    .ch-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-
-    /* ROI Calculator */
-    .slider-row { margin-bottom: 16px; }
-    .slider-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
-    .slider-top strong { color: var(--accent); }
-    input[type="range"] { padding: 0; height: 6px; accent-color: #38bdf8; cursor: pointer; }
-    .roi-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
-    .roi-card { background: rgba(5,8,20,0.85); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
-    .roi-card strong { display: block; font-size: 28px; margin: 4px 0; }
-
-    /* Embed Code */
-    .code-box { background: #03060f; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #7dd3fc; overflow-x: auto; white-space: pre; margin: 10px 0; }
-
-    /* CRM Table */
-    .crm-list { display: grid; gap: 10px; }
-    .crm-item { background: rgba(5,8,20,0.75); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .score-pill { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(244,63,94,0.16); color: #fda4af; }
-
-    /* Pricing */
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
-    .plan { background: rgba(5,8,20,0.85); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; }
-    .plan.featured { border-color: var(--accent); box-shadow: 0 0 28px rgba(56,189,248,0.12); }
-    .price { font-size: 34px; font-weight: 900; margin: 8px 0; }
-    .price span { font-size: 13px; color: var(--muted); font-weight: 500; }
-    .plan ul { list-style: none; margin: 12px 0 20px; font-size: 13px; color: #cbd5e1; }
-    .plan li { margin-bottom: 8px; }
-    .cta-link { margin-top: auto; display: block; text-align: center; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 14px; background: linear-gradient(135deg, #10b981, #059669); color: #022c22; }
-
-    /* Modal */
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 100; place-items: center; padding: 16px; }
-    .modal-bg.open { display: grid; }
-    .modal { width: 100%; max-width: 400px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-    .modal h3 { margin-bottom: 14px; }
-    .modal .field { margin-bottom: 12px; }
+    .accent-text {
+      background: linear-gradient(135deg, #34d399 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    input[type="range"] {
+      accent-color: #10b981;
+    }
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
   </style>
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a class="brand" href="#">
-        <span class="brand-icon">⚡</span>
-        <span>LeadFlash AI</span>
-        <span class="live-pill"><span class="dot"></span>LIVE ENGINE</span>
-      </a>
-      <div class="nav-actions">
-        <button class="btn btn-ghost" id="installBtn">📲 Install App</button>
-        <button class="btn btn-ghost" id="loginOpenBtn">Log in</button>
-        <button class="btn btn-primary" id="signupOpenBtn">Launch Workspace</button>
-        <div class="user-chip" id="userChip">
-          <span class="avatar" id="userAvatar">S</span>
-          <span id="userNameLabel"></span>
-          <button class="btn btn-ghost" id="logoutBtn" style="padding:3px 8px;font-size:11px;">Logout</button>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-emerald-500/10 border-b border-emerald-500/20 px-4 py-2 text-center text-xs sm:text-sm text-emerald-200">
+    <span class="inline-flex items-center gap-2 font-medium">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+      <span>Founder Offer: Only <strong>10 Agency White-Label Licenses ($2,500 one-time)</strong> available this month.</span>
+      <button id="topBarApplyBtn" type="button" class="underline font-bold text-emerald-300 hover:text-white ml-1">Claim Spot</button>
+    </span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#060913]/85 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl accent-gradient flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
         </div>
+        <div class="leading-tight">
+          <span class="brand-name font-extrabold text-base sm:text-lg tracking-tight text-white">LeadFlash AI</span>
+          <span class="block text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">Speed-to-Lead OS</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#roi" class="hover:text-white transition">ROI Calculator</a>
+        <a href="#demo" class="hover:text-white transition">Live AI Demo</a>
+        <a href="#embed" class="hover:text-white transition">1-Click Embed</a>
+        <a href="#crm" class="hover:text-white transition">Live CRM</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="openWhiteLabelBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+          </svg>
+          <span>White-Label Preview</span>
+        </button>
+        <button id="navBookBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-950 accent-gradient hover:opacity-95 transition shadow-lg shadow-emerald-500/20">
+          Book DFY Setup
+        </button>
+        <button id="mobileMenuToggle" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
     </div>
-  </nav>
 
-  <main class="container">
-    <section class="hero">
-      <div class="live-pill"><span class="dot"></span>AUTONOMOUS SPEED-TO-LEAD + REVENUE INTELLIGENCE</div>
-      <h1>Respond in <span>Under 15 Seconds</span> Across Email, SMS, WhatsApp & Voice.</h1>
-      <p>78% of customers buy from the first business that replies. LeadFlash AI scores every lead's urgency, estimates job value, and fires personalized multi-channel follow-ups automatically.</p>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-[#080d1a] px-4 py-3 space-y-2 text-sm font-medium text-slate-200">
+      <a href="#roi" class="mobile-nav-link block py-1.5 hover:text-emerald-400">ROI Calculator</a>
+      <a href="#demo" class="mobile-nav-link block py-1.5 hover:text-emerald-400">Live AI Demo</a>
+      <a href="#embed" class="mobile-nav-link block py-1.5 hover:text-emerald-400">1-Click Embed</a>
+      <a href="#crm" class="mobile-nav-link block py-1.5 hover:text-emerald-400">Live CRM</a>
+      <a href="#pricing" class="mobile-nav-link block py-1.5 hover:text-emerald-400">Pricing ($2,000 DFY / $2,500 Agency)</a>
+      <button id="mobileWhiteLabelBtn" type="button" class="w-full text-left py-1.5 text-cyan-400 font-semibold">Preview Your Agency Brand</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-glow pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 border-b border-slate-800/60">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs font-semibold text-emerald-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Built for Roofers, Dentists, Plumbers, Solar &amp; Local Agencies</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1] mb-6">
+          Stop Losing <span class="accent-text">$15,000+/Month</span> to Slow Lead Replies
+        </h1>
+
+        <p class="text-base sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-8">
+          78% of high-ticket local jobs go to the first business that responds. <span class="brand-name text-white font-semibold">LeadFlash AI</span> embeds on any website in 60 seconds, scores hot buyers, and fires personalized <strong>Email, SMS, WhatsApp &amp; Voicemail</strong> replies in under 10 seconds.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
+          <a href="#demo" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-slate-950 accent-gradient hover:opacity-95 transition shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Test Live AI Demo (No Signup)</span>
+          </a>
+          <button id="heroAgencyBtn" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700 transition flex items-center justify-center gap-2">
+            <span>Get Agency White-Label ($2,500)</span>
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Enterprise Trust Strip -->
+        <div class="pt-6 border-t border-slate-800/70">
+          <p class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-3">1-Click Universal Embed — Works Seamlessly With</p>
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-400">
+            <span class="text-slate-300">WordPress</span>
+            <span>•</span>
+            <span class="text-slate-300">Webflow</span>
+            <span>•</span>
+            <span class="text-slate-300">Wix</span>
+            <span>•</span>
+            <span class="text-slate-300">Shopify</span>
+            <span>•</span>
+            <span class="text-slate-300">GoHighLevel</span>
+            <span>•</span>
+            <span class="text-slate-300">Custom HTML</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <div class="kpis">
-      <div class="kpi"><small>Avg AI Speed</small><strong id="kpiSpeed">4.2s</strong><span class="delta">99.4% faster than industry avg</span></div>
-      <div class="kpi"><small>Leads Processed</small><strong id="kpiCount">0</strong><span class="delta">Saved in live CRM</span></div>
-      <div class="kpi"><small>Hot Leads (80+)</small><strong id="kpiHot">0</strong><span class="delta">Instant priority flagged</span></div>
-      <div class="kpi"><small>Est. Pipeline Saved</small><strong id="kpiValue">$0</strong><span class="delta">Auto-calculated per lead</span></div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="engine">⚡ Live AI Engine</button>
-      <button class="tab-btn" data-tab="roi">💸 Lost Revenue Calculator</button>
-      <button class="tab-btn" data-tab="embed">🧩 1-Click Website Embed</button>
-      <button class="tab-btn" data-tab="crm">📊 Live Leads CRM</button>
-    </div>
-
-    <!-- TAB 1: LIVE ENGINE -->
-    <section class="panel active" id="tab-engine">
-      <div class="card">
-        <div class="card-head">
-          <h2>⚡ Autonomous Lead Response Simulator</h2>
-          <span style="font-size:12px;color:var(--muted);">Click a preset or speak your lead inquiry</span>
+    <!-- Lost Revenue ROI Calculator -->
+    <section id="roi" class="py-14 sm:py-20 px-4 sm:px-6 bg-[#080d1a]/70 border-b border-slate-800/60">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Revenue Leakage Diagnostic</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Calculate How Much Slow Replies Cost You</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2">Slide your real numbers below. If you run Google Ads, every delayed reply hands paid leads directly to your competitor.</p>
         </div>
 
-        <div class="presets">
-          <button type="button" class="preset" data-preset="plumbing">🔧 Emergency Plumber</button>
-          <button type="button" class="preset" data-preset="dental">🦷 Dental Implant</button>
-          <button type="button" class="preset" data-preset="roofing">🏠 Roof Storm Leak</button>
-          <button type="button" class="preset" data-preset="realestate">🔑 Cash Home Buyer</button>
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Sliders -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="roiLeads" class="text-sm font-semibold text-slate-200">Monthly Website / Ad Leads</label>
+                <span id="roiLeadsVal" class="text-base font-extrabold text-emerald-400">60 leads/mo</span>
+              </div>
+              <input id="roiLeads" type="range" min="10" max="300" step="5" value="60" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span>10</span><span>150</span><span>300+</span></div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="roiJobVal" class="text-sm font-semibold text-slate-200">Average Closed Job Value</label>
+                <span id="roiJobValDisplay" class="text-base font-extrabold text-emerald-400">$4,500</span>
+              </div>
+              <input id="roiJobVal" type="range" min="300" max="25000" step="100" value="4500" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span>$300 (Plumber)</span><span>$4,500 (Dental)</span><span>$25k (Roof/Solar)</span></div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="roiDelay" class="text-sm font-semibold text-slate-200">Current Average Reply Time</label>
+                <span id="roiDelayVal" class="text-base font-extrabold text-amber-400">3 hours</span>
+              </div>
+              <input id="roiDelay" type="range" min="1" max="5" step="1" value="3" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span>15 min</span><span>1 hr</span><span>3 hrs</span><span>6 hrs</span><span>24+ hrs</span></div>
+            </div>
+          </div>
+
+          <!-- Output Card -->
+          <div class="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/30 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-[#0d1629] to-emerald-950/30">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-rose-400 mb-1">Estimated Revenue Lost Every Month</div>
+              <div id="roiMonthlyLoss" class="text-4xl sm:text-5xl font-black text-white tracking-tight">$16,200</div>
+              <p class="text-xs text-slate-400 mt-1">Based on conservative industry speed-to-lead drop-off rates.</p>
+
+              <div class="grid grid-cols-2 gap-3 mt-6">
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+                  <div class="text-[11px] text-slate-400 uppercase font-semibold">Annual Leakage</div>
+                  <div id="roiAnnualLoss" class="text-lg sm:text-xl font-extrabold text-rose-400 mt-0.5">$194,400</div>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+                  <div class="text-[11px] text-slate-400 uppercase font-semibold">DFY Setup Payback</div>
+                  <div id="roiPayback" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">1 Saved Job</div>
+                </div>
+              </div>
+            </div>
+
+            <button id="roiRecoverBtn" type="button" class="mt-6 w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-slate-950 accent-gradient hover:opacity-95 transition shadow-lg shadow-emerald-500/20">
+              Recover This Lost Revenue — Book DFY Setup ($2,000)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before vs After Comparison -->
+    <section class="py-14 px-4 sm:px-6 border-b border-slate-800/60">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-2xl p-6 bg-rose-950/15 border border-rose-500/25">
+            <div class="flex items-center gap-2 text-rose-400 font-bold text-sm uppercase tracking-wider mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              <span>Without <span class="brand-name">LeadFlash AI</span> (Manual Replies)</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="text-rose-400 font-bold">×</span><span>Lead fills form at 6:15 PM; staff sees it next morning.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-rose-400 font-bold">×</span><span>Prospect calls 2 other Google Ads competitors within 10 minutes.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-rose-400 font-bold">×</span><span>No lead scoring — high-value $15k jobs sit behind $99 questions.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-rose-400 font-bold">×</span><span>$50–$150/click ad spend wasted on dead leads.</span></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl p-6 bg-emerald-950/20 border border-emerald-500/35">
+            <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm uppercase tracking-wider mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>With <span class="brand-name">LeadFlash AI</span> (Under 10 Seconds)</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Instant 4-channel capture (Email, SMS, WhatsApp, Voicemail script).</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>AI scores lead urgency (0–100) and estimates exact job value automatically.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Direct calendar booking CTA locks in the appointment before competitors wake up.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>391% higher conversion rate from the exact same ad budget.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live v3.0 AI Command Center -->
+    <section id="demo" class="py-14 sm:py-20 px-4 sm:px-6 border-b border-slate-800/60">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Interactive v3.0 Command Center</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Test Live 4-Channel AI Response Engine</h2>
+            <p class="text-sm text-slate-400 mt-1">Pick an industry preset or type/speak a real customer inquiry to see instant scoring and multi-channel follow-up.</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 self-start">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="engineStatusText">Live Gemini AI Engine Connected</span>
+          </div>
         </div>
 
-        <form id="leadForm">
-          <div class="grid">
-            <div><label>Your Business Name</label><input id="business" value="Apex Plumbing & Heating" required /></div>
-            <div><label>Customer Name</label><input id="name" value="John Miller" required /></div>
-            <div><label>Customer Email (Optional — real inbox test)</label><input id="email" type="email" placeholder="you@example.com" /></div>
-            <div><label>Booking Calendar Link</label><input id="bookingLink" value="https://calendly.com/apex-plumbing" /></div>
+        <!-- 1-Click Industry Presets -->
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <span class="text-xs font-semibold text-slate-400 mr-1">1-Click Presets:</span>
+          <button type="button" data-preset="roofing" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-500/20 hover:border-emerald-500/50 border border-slate-700 text-slate-200 transition">Roofing ($14,500 Job)</button>
+          <button type="button" data-preset="dental" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-500/20 hover:border-emerald-500/50 border border-slate-700 text-slate-200 transition">Cosmetic Dental ($4,800)</button>
+          <button type="button" data-preset="plumbing" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-500/20 hover:border-emerald-500/50 border border-slate-700 text-slate-200 transition">Emergency Plumber ($1,400)</button>
+          <button type="button" data-preset="realestate" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-500/20 hover:border-emerald-500/50 border border-slate-700 text-slate-200 transition">Luxury Real Estate ($18,000)</button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Input Form -->
+          <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-white text-base">Incoming Website Lead</h3>
+              <button id="voiceMicBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+                <span id="voiceMicLabel">Voice-to-Lead</span>
+              </button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="leadName" class="block text-xs font-semibold text-slate-400 mb-1">Lead Name</label>
+                <input id="leadName" type="text" value="Marcus Vance" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label for="leadIndustry" class="block text-xs font-semibold text-slate-400 mb-1">Business Niche</label>
+                <select id="leadIndustry" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500">
+                  <option value="Roofing">Roofing &amp; Storm Repair</option>
+                  <option value="Cosmetic Dental">Cosmetic Dentistry / Implants</option>
+                  <option value="Emergency Plumbing">Emergency Plumbing &amp; HVAC</option>
+                  <option value="Real Estate">Luxury Real Estate</option>
+                  <option value="Solar Installation">Solar Installation</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="leadEmail" class="block text-xs font-semibold text-slate-400 mb-1">Lead Email (for live test)</label>
+                <input id="leadEmail" type="email" value="marcus.vance@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label for="leadPhone" class="block text-xs font-semibold text-slate-400 mb-1">Lead Phone</label>
+                <input id="leadPhone" type="text" value="+1 (512) 555-0194" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="leadMessage" class="block text-xs font-semibold text-slate-400 mb-1">Customer Inquiry</label>
+              <textarea id="leadMessage" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500">Hi, last night's hailstorm ripped shingles off our 2,800 sq ft roof in Austin and we have water leaking into the master bedroom. We have insurance and need an urgent inspection and full replacement quote today.</textarea>
+            </div>
+
+            <button id="generateAiBtn" type="button" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-slate-950 accent-gradient hover:opacity-95 transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span id="generateBtnText">Generate 4-Channel AI Reply &amp; Score</span>
+            </button>
           </div>
 
-          <div class="msg-row">
-            <label>Incoming Customer Lead Message</label>
-            <textarea id="message" required>Hi, my water heater started leaking badly in the basement this morning. Do you have a technician available today for an urgent repair or replacement?</textarea>
-            <button type="button" class="mic-btn" id="micBtn">🎙️ Speak Lead</button>
-          </div>
+          <!-- Output Panel -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <!-- KPI Row -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+                <div class="text-[11px] text-slate-400 font-semibold uppercase">Hot-Lead Score</div>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="outScore" class="text-2xl sm:text-3xl font-black text-emerald-400">96</span>
+                  <span id="outPriority" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">HOT</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+                <div class="text-[11px] text-slate-400 font-semibold uppercase">Est. Job Value</div>
+                <div id="outValue" class="text-2xl sm:text-3xl font-black text-white mt-1">$14,500</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+                <div class="text-[11px] text-slate-400 font-semibold uppercase">Reply Speed</div>
+                <div id="outSpeed" class="text-2xl sm:text-3xl font-black text-cyan-400 mt-1">6.8s</div>
+              </div>
+            </div>
 
-          <label class="check">
-            <input type="checkbox" id="sendRealEmail" />
-            Send the actual Gemini AI email directly to the email address above
-          </label>
+            <!-- 4-Channel Tabs -->
+            <div>
+              <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3 mb-4">
+                <button type="button" data-channel="email" class="channel-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">Email</button>
+                <button type="button" data-channel="sms" class="channel-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">SMS (Instant)</button>
+                <button type="button" data-channel="whatsapp" class="channel-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">WhatsApp</button>
+                <button type="button" data-channel="voicemail" class="channel-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition">20s Voicemail</button>
+              </div>
 
-          <button class="btn-launch" id="submitBtn" type="submit">⚡ Fire 15-Second Omnichannel AI Response</button>
-          <div class="err" id="errBox"></div>
-        </form>
+              <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 min-h-[175px]">
+                <div class="flex items-center justify-between mb-2">
+                  <span id="activeChannelTitle" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Instant Email Draft</span>
+                  <span class="text-[11px] text-slate-500">AI Personalized</span>
+                </div>
+                <pre id="channelOutputText" class="whitespace-pre-wrap font-sans text-sm text-slate-200 leading-relaxed"></pre>
+              </div>
+            </div>
 
-        <div class="result-wrap" id="resultWrap">
-          <div class="intel-bar">
-            <div class="intel-box"><small>AI Response Speed</small><strong class="fast" id="intelSpeed">—</strong></div>
-            <div class="intel-box"><small>Hot-Lead Score</small><strong class="hot" id="intelScore">—</strong></div>
-            <div class="intel-box"><small>Est. Job Value</small><strong class="warm" id="intelValue">—</strong></div>
-            <div class="intel-box"><small>Delivery Status</small><strong class="fast" id="intelStatus">—</strong></div>
-          </div>
-
-          <div class="channel-tabs">
-            <button type="button" class="ch-btn active" data-ch="email">📧 AI Email</button>
-            <button type="button" class="ch-btn" data-ch="sms">💬 Instant SMS</button>
-            <button type="button" class="ch-btn" data-ch="whatsapp">📱 WhatsApp</button>
-            <button type="button" class="ch-btn" data-ch="voice">📞 20s Voicemail Script</button>
-          </div>
-
-          <div class="ch-box">
-            <strong id="chTitle"></strong>
-            <div class="ch-content" id="chContent"></div>
-            <div class="ch-actions">
-              <button type="button" class="btn btn-ghost" id="copyChBtn">📋 Copy Message</button>
-              <a class="btn btn-primary" id="waLaunchBtn" target="_blank" style="text-decoration:none;display:none;">Open in WhatsApp →</a>
+            <!-- Action Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button id="copyOutputBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">
+                Copy Active Channel
+              </button>
+              <button id="sendLiveEmailBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 transition">
+                Send Live Email via Backend
+              </button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: ROI CALCULATOR -->
-    <section class="panel" id="tab-roi">
-      <div class="card">
-        <h2>💸 How Much Revenue Are Slow Replies Costing You?</h2>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Move the sliders to match your local business and see how much money slips to faster competitors every month.</p>
+    <!-- 1-Click Website Embed Generator & Live CRM -->
+    <section id="embed" class="py-14 px-4 sm:px-6 bg-[#080d1a]/60 border-b border-slate-800/60">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6">
+        <!-- Embed Generator -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">60-Second Deployment</span>
+            <h3 class="text-xl font-extrabold text-white mt-1">1-Click Website Embed Generator</h3>
+            <p class="text-xs text-slate-400 mt-1">Paste this single snippet into any client's WordPress, Wix, or Webflow footer to activate instant lead capture.</p>
+          </div>
 
-        <div class="slider-row">
-          <div class="slider-top"><span>Monthly Website Leads</span><strong id="rLeadsVal">60 leads/mo</strong></div>
-          <input type="range" id="rLeads" min="10" max="300" step="5" value="60" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-top"><span>Average Customer Job Value</span><strong id="rJobVal">$650</strong></div>
-          <input type="range" id="rJob" min="100" max="5000" step="50" value="650" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-top"><span>Current Avg Reply Time</span><strong id="rHoursVal">4 hours</strong></div>
-          <input type="range" id="rHours" min="1" max="24" step="1" value="4" />
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="embedBrandInput" class="block text-xs font-semibold text-slate-400 mb-1">Client / Agency Name</label>
+              <input id="embedBrandInput" type="text" value="LeadFlash AI" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label for="embedCtaInput" class="block text-xs font-semibold text-slate-400 mb-1">Widget Button Text</label>
+              <input id="embedCtaInput" type="text" value="Get Instant Quote" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5">
+            <pre id="embedCodeBox" class="text-[11px] font-mono text-emerald-300 overflow-x-auto whitespace-pre-wrap break-all"></pre>
+          </div>
+
+          <button id="copyEmbedBtn" type="button" class="w-full py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">
+            Copy 1-Click Embed Snippet
+          </button>
         </div>
 
-        <div class="roi-result">
-          <div class="roi-card">
-            <small style="color:var(--muted);">Estimated Monthly Leakage</small>
-            <strong style="color:var(--red);" id="roiLost">$0</strong>
-            <span style="font-size:12px;color:var(--muted);">Lost to first-to-reply competitors</span>
+        <!-- Live Leads CRM -->
+        <div id="crm" class="lg:col-span-7 glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Real-Time Pipeline</span>
+                <h3 class="text-xl font-extrabold text-white mt-0.5">Live Leads CRM (<span id="crmCount">3</span>)</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="crmFilter" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">
+                  <option value="ALL">All Leads</option>
+                  <option value="HOT">Hot Only (85+)</option>
+                  <option value="BOOKED">Booked</option>
+                </select>
+                <button id="exportCsvBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">
+                  Export CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-slate-800 text-slate-400 uppercase">
+                    <th class="py-2.5 pr-3">Lead</th>
+                    <th class="py-2.5 pr-3">Niche</th>
+                    <th class="py-2.5 pr-3">Score</th>
+                    <th class="py-2.5 pr-3">Est. Value</th>
+                    <th class="py-2.5">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="crmTableBody" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="roi-card">
-            <small style="color:var(--muted);">Recoverable With LeadFlash AI</small>
-            <strong style="color:var(--green);" id="roiGain">$0</strong>
-            <span style="font-size:12px;color:var(--muted);">Extra monthly revenue potential</span>
-          </div>
-          <div class="roi-card">
-            <small style="color:var(--muted);">Payback on $199 Setup</small>
-            <strong style="color:var(--accent);" id="roiPayback">1 Job</strong>
-            <span style="font-size:12px;color:var(--muted);">Zero recurring SaaS fees</span>
-          </div>
+          <p class="text-[11px] text-slate-500 mt-4">Every lead processed in the AI Command Center above automatically logs here in real time.</p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: EMBED WIDGET -->
-    <section class="panel" id="tab-embed">
-      <div class="card">
-        <h2>🧩 1-Click Website Embed Snippet</h2>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Paste this lightweight HTML widget onto WordPress, Wix, Squarespace, or Shopify to activate 15-second AI lead replies on your site.</p>
-        <div class="code-box" id="embedSnippet"></div>
-        <button type="button" class="btn btn-primary" id="copyEmbedBtn">📋 Copy Embed Code</button>
-      </div>
-    </section>
+    <!-- High-Ticket Global Pricing -->
+    <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Transparent High-ROI Plans</span>
+          <h2 class="text-3xl sm:text-5xl font-black text-white mt-2">Turn Slow Leads Into Booked Revenue Today</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-3">Whether you run a single high-ticket service business or an agency managing 50+ local clients, pick your deployment tier.</p>
+        </div>
 
-    <!-- TAB 4: CRM -->
-    <section class="panel" id="tab-crm">
-      <div class="card">
-        <div class="card-head">
-          <h2>📊 Live Leads CRM</h2>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-ghost" id="exportCsvBtn">⬇ Export CSV</button>
-            <button type="button" class="btn btn-ghost" id="clearCrmBtn">🗑 Clear</button>
+        <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Tier 1: Managed Pro -->
+          <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Starter SaaS</div>
+              <h3 class="text-xl font-extrabold text-white mt-1">Managed Pro</h3>
+              <p class="text-xs text-slate-400 mt-1">For solo local service businesses getting started with instant replies.</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="text-4xl font-black text-white">$97</span>
+                <span class="text-sm text-slate-400">/month</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>1 Website Embed &amp; AI Command Center</span></li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>4-Channel AI Replies (Email, SMS, WA, VM)</span></li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Hot-Lead Scoring &amp; Live CRM Export</span></li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Email Support</span></li>
+              </ul>
+            </div>
+
+            <button type="button" data-plan="Managed Pro ($97/mo)" class="plan-apply-btn mt-8 w-full py-3 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">
+              Start Managed Pro
+            </button>
+          </div>
+
+          <!-- Tier 2: Done-For-You System ($2,000) -->
+          <div class="glass-card rounded-2xl p-7 border-2 border-emerald-500/70 relative flex flex-col justify-between bg-gradient-to-b from-emerald-950/30 to-slate-950/95 shadow-2xl shadow-emerald-500/15">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full accent-gradient text-slate-950 text-[11px] font-black uppercase tracking-wider shadow">
+              Most Popular • High-Ticket Local
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Turnkey Installation</div>
+              <h3 class="text-xl font-extrabold text-white mt-1">Done-For-You System</h3>
+              <p class="text-xs text-slate-300 mt-1">Built for Roofers, Solar, Cosmetic Dentists &amp; Clinics spending on Google Ads.</p>
+              <div class="mt-5 flex items-baseline gap-1.5">
+                <span class="text-4xl sm:text-5xl font-black text-white">$2,000</span>
+                <span class="text-sm text-emerald-300 font-semibold">one-time</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Full Done-For-You Install on Your Website</span></li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Custom Niche-Tuned AI Scripts &amp; Prompts</span></li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Direct Calendar Booking Link Integration</span></li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Instant Email + SMS Delivery Routing</span></li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>30 Days White-Glove Optimization &amp; Support</span></li>
+              </ul>
+            </div>
+
+            <button type="button" data-plan="Done-For-You System ($2,000 one-time)" class="plan-apply-btn mt-8 w-full py-3.5 rounded-xl font-extrabold text-sm text-slate-950 accent-gradient hover:opacity-95 transition shadow-lg shadow-emerald-500/25">
+              Book DFY Installation ($2,000)
+            </button>
+          </div>
+
+          <!-- Tier 3: Agency White-Label ($2,500) -->
+          <div class="glass-card rounded-2xl p-7 border border-cyan-500/40 flex flex-col justify-between bg-gradient-to-b from-cyan-950/20 to-slate-950/95">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Reseller License</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">10 Spots Only</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-white mt-1">Agency White-Label</h3>
+              <p class="text-xs text-slate-300 mt-1">Rebrand as your own AI software and resell to unlimited local clients at $197–$297/mo.</p>
+              <div class="mt-5 flex items-baseline gap-1.5">
+                <span class="text-4xl sm:text-5xl font-black text-white">$2,500</span>
+                <span class="text-sm text-cyan-300 font-semibold">one-time</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span><span>100% White-Label (Your Logo, Name &amp; Domain)</span></li>
+                <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span><span>Unlimited Client Sub-Accounts &amp; Embeds</span></li>
+                <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span><span>Keep 100% of Recurring Client Revenue</span></li>
+                <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span><span>Full Source Code + Private Backend Setup</span></li>
+                <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span><span>Ready-to-Use Agency Cold Outreach Deck</span></li>
+              </ul>
+            </div>
+
+            <button type="button" data-plan="Agency White-Label License ($2,500 one-time)" class="plan-apply-btn mt-8 w-full py-3.5 rounded-xl font-extrabold text-sm text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition shadow-lg shadow-cyan-500/20">
+              Apply for White-Label ($2,500)
+            </button>
           </div>
         </div>
-        <div class="crm-list" id="crmList">
-          <p style="color:var(--muted);font-size:13px;">No leads captured yet. Run a test in the Live AI Engine tab to populate your CRM.</p>
-        </div>
-      </div>
-    </section>
 
-    <!-- PRICING -->
-    <section class="card">
-      <h2>Deploy LeadFlash AI on Your Business Website</h2>
-      <div class="pricing-grid">
-        <div class="plan">
-          <h3>Managed Pro</h3>
-          <div class="price">$49 <span>/month</span></div>
-          <ul>
-            <li>✓ Unlimited 15-second omnichannel AI replies</li>
-            <li>✓ Hot-lead scoring & instant owner alerts</li>
-            <li>✓ Priority prompt tuning & ongoing support</li>
-          </ul>
-          <a class="cta-link" style="background:var(--surface-2);color:#fff;" href="mailto:salahelhamouni7@gmail.com?subject=LeadFlash%20AI%20Managed%20Pro%20(%2449/mo)">Start Managed Plan →</a>
-        </div>
-        <div class="plan featured">
-          <h3>Done-For-You Lifetime Install</h3>
-          <div class="price">$199 <span>one-time</span></div>
-          <ul>
-            <li>✓ Live on your website & calendar in 24 hours</li>
-            <li>✓ Serverless architecture—$0/mo software fees</li>
-            <li>✓ Custom trained on your services, pricing & tone</li>
-          </ul>
-          <a class="cta-link" href="mailto:salahelhamouni7@gmail.com?subject=Install%20LeadFlash%20AI%20Lifetime%20(%24199)">Get Installed in 24 Hours →</a>
+        <!-- 14-Day Zero-Risk Speed-to-Lead Guarantee -->
+        <div class="mt-10 rounded-2xl p-6 sm:p-8 bg-emerald-950/20 border border-emerald-500/35 flex flex-col sm:flex-row items-center gap-5 max-w-4xl mx-auto">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center shrink-0">
+            <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div class="text-center sm:text-left">
+            <h4 class="text-lg font-extrabold text-white">14-Day Zero-Risk Speed-to-Lead Guarantee</h4>
+            <p class="text-sm text-slate-300 mt-1">If our Done-For-You installation doesn't cut your lead response time to <strong>under 60 seconds</strong> across your active inquiry forms within 14 days, you pay <strong>$0</strong> — full 100% refund, no questions asked.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- AUTH MODAL -->
-  <div class="modal-bg" id="authModal">
-    <div class="modal">
-      <h3 id="modalTitle">Launch Your Free Workspace</h3>
-      <form id="authForm">
-        <div class="field"><label>Your Name</label><input id="authName" required placeholder="Alex Carter" /></div>
-        <div class="field"><label>Business Name</label><input id="authBiz" required placeholder="Apex Plumbing" /></div>
-        <div class="field"><label>Work Email</label><input id="authEmail" type="email" required placeholder="alex@apexplumbing.com" /></div>
-        <button class="btn-launch" type="submit">Enter Command Center</button>
-        <button class="btn btn-ghost" type="button" id="closeModalBtn" style="width:100%;margin-top:8px;">Cancel</button>
-      </form>
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>© 2026 <span class="brand-name text-slate-300 font-semibold">LeadFlash AI</span>. Enterprise Speed-to-Lead &amp; Revenue Recovery OS.</div>
+      <div class="flex items-center gap-4">
+        <a href="#roi" class="hover:text-slate-300">ROI Calculator</a>
+        <a href="#demo" class="hover:text-slate-300">Live Demo</a>
+        <a href="#pricing" class="hover:text-slate-300">Pricing</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- High-Ticket Application Modal -->
+  <div id="applyModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 sm:p-7 relative border-emerald-500/40 max-h-[90vh] overflow-y-auto">
+      <button id="closeApplyModal" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="applyFormWrapper">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Direct Founder Onboarding</span>
+        <h3 class="text-xl font-extrabold text-white mt-1">Reserve Your Deployment Slot</h3>
+        <p class="text-xs text-slate-400 mt-1">Submit your details below. We'll reply within 2 hours with your custom setup plan and onboarding link.</p>
+
+        <form id="highTicketForm" class="mt-5 space-y-3.5">
+          <div>
+            <label for="appPlan" class="block text-xs font-semibold text-slate-300 mb-1">Selected Package</label>
+            <select id="appPlan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+              <option value="Done-For-You System ($2,000 one-time)">Done-For-You System ($2,000 one-time)</option>
+              <option value="Agency White-Label License ($2,500 one-time)">Agency White-Label License ($2,500 one-time)</option>
+              <option value="Managed Pro ($97/mo)">Managed Pro ($97/mo)</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="appName" class="block text-xs font-semibold text-slate-300 mb-1">Your Name *</label>
+              <input id="appName" required type="text" placeholder="John Miller" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+            </div>
+            <div>
+              <label for="appEmail" class="block text-xs font-semibold text-slate-300 mb-1">Work Email *</label>
+              <input id="appEmail" required type="email" placeholder="john@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="appCompany" class="block text-xs font-semibold text-slate-300 mb-1">Company / Agency Name *</label>
+              <input id="appCompany" required type="text" placeholder="Apex Roofing / Growth Agency" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+            </div>
+            <div>
+              <label for="appWebsite" class="block text-xs font-semibold text-slate-300 mb-1">Website URL</label>
+              <input id="appWebsite" type="text" placeholder="https://yourcompany.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+            </div>
+          </div>
+          <div>
+            <label for="appNotes" class="block text-xs font-semibold text-slate-300 mb-1">Monthly Leads or Active Clients</label>
+            <input id="appNotes" type="text" placeholder="e.g. 80 leads/mo from Google Ads or 25 agency clients" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+          </div>
+
+          <button id="submitAppBtn" type="submit" class="w-full py-3.5 rounded-xl font-extrabold text-sm text-slate-950 accent-gradient hover:opacity-95 transition shadow-lg shadow-emerald-500/20">
+            Submit Priority Application
+          </button>
+        </form>
+      </div>
+
+      <div id="applySuccessBox" class="hidden text-center py-6 space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-extrabold text-white">Application Received!</h3>
+        <p id="applySuccessText" class="text-sm text-slate-300"></p>
+        <div class="flex flex-col sm:flex-row gap-2 justify-center pt-2">
+          <a id="mailtoFallbackLink" href="mailto:salahelhamouni7@gmail.com" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">Email Founder Directly</a>
+          <button id="doneSuccessBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-950 accent-gradient">Back to Command Center</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- White-Label Brand Preview Modal -->
+  <div id="wlModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 relative border-cyan-500/40">
+      <button id="closeWlModal" type="button" aria-label="Close white-label modal" class="absolute top-4 right-4 p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Live White-Label Simulator</span>
+      <h3 class="text-lg font-extrabold text-white mt-1">Preview With Any Agency Name</h3>
+      <p class="text-xs text-slate-400 mt-1">Type an agency name to instantly rebrand the entire site and generate a personalized preview link.</p>
+      <div class="mt-4 space-y-3">
+        <input id="wlBrandInput" type="text" placeholder="e.g. Apex Local Marketing" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+        <div class="flex gap-2">
+          <button id="applyWlBrandBtn" type="button" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition">Apply Brand Now</button>
+          <button id="copyWlLinkBtn" type="button" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">Copy Preview Link</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbye-xELGGGRd-dj5MKcR63rGxCsl7sWu7la0svM69rrBAc5NNyz4Pc26mkGxGbLRXG0-g/exec";
-    let deferredPrompt = null;
-    let currentChannels = { email: "", sms: "", whatsapp: "", voice: "", subject: "" };
-    let activeChannel = "email";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbye-xELGGGRd-dj5MKcR63rGxCsl7sWu7la0svM69rrBAc5NNyz4Pc26mkGxGbLRXG0-g/exec";
+    const FOUNDER_EMAIL = "salahelhamouni7@gmail.com";
 
-    // PWA Install
-    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
-    document.getElementById("installBtn").onclick = () => {
-      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-      else { alert("Install LeadFlash AI as an app: tap your browser menu (⋮ or Share) → 'Add to Home Screen' / 'Install App'."); }
-    };
-
-    // Main Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-        if (btn.dataset.tab === "embed") updateEmbed();
-      };
-    });
-
-    // Presets
     const PRESETS = {
-      plumbing: { biz: "Apex Plumbing & Heating", name: "John Miller", link: "https://calendly.com/apex-plumbing", msg: "Hi, my water heater started leaking badly in the basement this morning. Do you have a technician available today for an urgent repair or replacement?" },
-      dental: { biz: "BrightSmile Dental Studio", name: "Sarah Jenkins", link: "https://calendly.com/brightsmile-dental", msg: "Hello, I chipped my front tooth and I'm looking to book an urgent consultation for a veneer or dental implant this week." },
-      roofing: { biz: "Summit Roofing Pros", name: "David Brooks", link: "https://calendly.com/summit-roofing", msg: "Last night's storm tore shingles off our roof and water is dripping in the attic. Need a free emergency inspection ASAP." },
-      realestate: { biz: "Harborview Realty Group", name: "Emily Carter", link: "https://calendly.com/harborview-realty", msg: "We're pre-approved cash buyers relocating next month looking for a 4-bedroom home under $750k. Can we schedule a private tour?" }
+      roofing: {
+        name: "Marcus Vance",
+        industry: "Roofing",
+        email: "marcus.vance@example.com",
+        phone: "+1 (512) 555-0194",
+        message: "Hi, last night's hailstorm ripped shingles off our 2,800 sq ft roof in Austin and we have water leaking into the master bedroom. We have insurance and need an urgent inspection and full replacement quote today.",
+        score: 96,
+        value: "$14,500"
+      },
+      dental: {
+        name: "Elena Rostova",
+        industry: "Cosmetic Dental",
+        email: "elena.r@example.com",
+        phone: "+1 (305) 555-0148",
+        message: "Hello, I'm looking to get 6 porcelain veneers or full dental implants before my wedding next month in Miami. Do you have availability this week for a consultation and financing options?",
+        score: 94,
+        value: "$4,800"
+      },
+      plumbing: {
+        name: "David Kowalski",
+        industry: "Emergency Plumbing",
+        email: "dkowalski@example.com",
+        phone: "+1 (214) 555-0182",
+        message: "Our main water heater just burst in the garage and water is spreading fast. Need an emergency licensed plumber in Dallas within the next hour!",
+        score: 98,
+        value: "$1,400"
+      },
+      realestate: {
+        name: "Sophia Al-Mansoor",
+        industry: "Real Estate",
+        email: "sophia.m@example.com",
+        phone: "+1 (480) 555-0177",
+        message: "We are relocating to Scottsdale next month and are cash buyers looking for a 4-bedroom home between $1.2M and $1.6M. Can we schedule private tours this Friday?",
+        score: 97,
+        value: "$18,000"
+      }
     };
-    document.querySelectorAll(".preset").forEach(btn => {
-      btn.onclick = () => {
-        const p = PRESETS[btn.dataset.preset];
-        document.getElementById("business").value = p.biz;
-        document.getElementById("name").value = p.name;
-        document.getElementById("bookingLink").value = p.link;
-        document.getElementById("message").value = p.msg;
+
+    const state = {
+      brandName: "LeadFlash AI",
+      activeChannel: "email",
+      outputs: { email: "", sms: "", whatsapp: "", voicemail: "" },
+      leads: [
+        { id: 1, name: "Marcus Vance", niche: "Roofing", score: 96, value: "$14,500", status: "HOT" },
+        { id: 2, name: "Elena Rostova", niche: "Cosmetic Dental", score: 94, value: "$4,800", status: "BOOKED" },
+        { id: 3, name: "David Kowalski", niche: "Emergency Plumbing", score: 98, value: "$1,400", status: "HOT" }
+      ]
+    };
+
+    function showToast(msg, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-rose-950/95 border-rose-500/50 text-rose-100"
+        : "bg-emerald-950/95 border-emerald-500/50 text-emerald-100";
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-semibold shadow-xl transition-all ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} copied!`)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`${label} copied!`);
+      } catch (e) {
+        showToast("Unable to copy automatically.", "error");
+      }
+      ta.remove();
+    }
+
+    function applyBrand(name) {
+      const clean = (name || "LeadFlash AI").trim() || "LeadFlash AI";
+      state.brandName = clean;
+      document.querySelectorAll(".brand-name").forEach(el => { el.textContent = clean; });
+      document.title = `${clean} — Enterprise Speed-to-Lead & Revenue Recovery`;
+      document.getElementById("embedBrandInput").value = clean;
+      updateEmbedCode();
+    }
+
+    function initUrlBrand() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const brand = params.get("brand");
+        if (brand) applyBrand(brand);
+      } catch (e) {}
+    }
+
+    const delayLabels = ["15 min", "1 hour", "3 hours", "6 hours", "24+ hours"];
+    const delayDropRates = [0.18, 0.35, 0.60, 0.72, 0.85];
+
+    function updateRoi() {
+      const leads = Number(document.getElementById("roiLeads").value);
+      const jobVal = Number(document.getElementById("roiJobVal").value);
+      const delayIdx = Number(document.getElementById("roiDelay").value) - 1;
+
+      document.getElementById("roiLeadsVal").textContent = `${leads} leads/mo`;
+      document.getElementById("roiJobValDisplay").textContent = `$${jobVal.toLocaleString()}`;
+      document.getElementById("roiDelayVal").textContent = delayLabels[delayIdx];
+
+      const closeRate = 0.15;
+      const lostJobs = Math.max(1, Math.round(leads * closeRate * delayDropRates[delayIdx]));
+      const monthlyLoss = lostJobs * jobVal;
+      const annualLoss = monthlyLoss * 12;
+      const paybackJobs = Math.max(1, Math.ceil(2000 / Math.max(1, jobVal)));
+
+      document.getElementById("roiMonthlyLoss").textContent = `$${monthlyLoss.toLocaleString()}`;
+      document.getElementById("roiAnnualLoss").textContent = `$${annualLoss.toLocaleString()}`;
+      document.getElementById("roiPayback").textContent = paybackJobs === 1 ? "1 Saved Job" : `${paybackJobs} Saved Jobs`;
+    }
+
+    function buildLocalAiReply(name, industry, message) {
+      const first = (name || "there").split(" ")[0];
+      const urgent = /urgent|today|leak|burst|emergency|now|asap|storm|tomorrow/i.test(message);
+      const score = urgent ? Math.min(99, 92 + Math.floor(Math.random() * 7)) : 81 + Math.floor(Math.random() * 9);
+      const values = {
+        "Roofing": "$14,500",
+        "Cosmetic Dental": "$4,800",
+        "Emergency Plumbing": "$1,400",
+        "Real Estate": "$18,000",
+        "Solar Installation": "$22,000"
       };
-    });
+      const estValue = values[industry] || "$3,500";
+      const brand = state.brandName;
 
-    // Voice-to-Lead (Web Speech API)
-    const micBtn = document.getElementById("micBtn");
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRec) {
-      const rec = new SpeechRec();
-      rec.lang = "en-US";
-      micBtn.onclick = () => { micBtn.classList.add("recording"); micBtn.textContent = "🔴 Listening..."; rec.start(); };
-      rec.onresult = (ev) => { document.getElementById("message").value = ev.results[0][0].transcript; };
-      rec.onend = () => { micBtn.classList.remove("recording"); micBtn.textContent = "🎙️ Speak Lead"; };
-    } else {
-      micBtn.style.display = "none";
+      return {
+        score,
+        priority: score >= 85 ? "HOT" : "WARM",
+        estValue,
+        speed: `${(4.2 + Math.random() * 3.8).toFixed(1)}s`,
+        email: `Subject: Priority ${industry} Availability for ${first} — Instant Confirmation\n\nHi ${first},\n\nWe just received your ${industry.toLowerCase()} request and flagged it as priority. Our lead specialist reviewed your note ("${message.slice(0, 85)}...") and has an opening available today.\n\nReply directly to this email or grab your priority inspection/consultation slot here so we can lock you in immediately.\n\nBest regards,\n${brand} Priority Dispatch Team`,
+        sms: `Hi ${first}! This is ${brand} — we just got your ${industry} request and flagged it priority. We have an opening available today. Reply YES to lock in your spot or call us right back!`,
+        whatsapp: `Hi ${first} 👋 Thanks for reaching out to ${brand}! We saw your ${industry} inquiry and want to get you taken care of fast. Would morning or afternoon work better for a quick 10-min estimate?`,
+        voicemail: `"Hey ${first}, this is the priority dispatch team at ${brand}. I literally just saw your ${industry} inquiry come through 10 seconds ago and wanted to personally make sure you're taken care of right away. I just texted you our priority booking link—call or text me back and we'll get you on the schedule today!"`
+      };
     }
 
-    // Auth Modal
-    const modal = document.getElementById("authModal");
-    document.getElementById("loginOpenBtn").onclick = () => { document.getElementById("modalTitle").textContent = "Log in to LeadFlash AI"; modal.classList.add("open"); };
-    document.getElementById("signupOpenBtn").onclick = () => { document.getElementById("modalTitle").textContent = "Launch Your Free Workspace"; modal.classList.add("open"); };
-    document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
+    function renderActiveChannel() {
+      const titles = {
+        email: "Instant Email Draft",
+        sms: "Instant SMS Text (<160 chars)",
+        whatsapp: "WhatsApp Priority Message",
+        voicemail: "20-Second Voicemail Drop Script"
+      };
+      document.getElementById("activeChannelTitle").textContent = titles[state.activeChannel];
+      document.getElementById("channelOutputText").textContent = state.outputs[state.activeChannel] || "";
 
-    function applyAuth() {
-      const u = JSON.parse(localStorage.getItem("lf_user") || "null");
-      const ok = !!u;
-      document.getElementById("loginOpenBtn").style.display = ok ? "none" : "inline-block";
-      document.getElementById("signupOpenBtn").style.display = ok ? "none" : "inline-block";
-      document.getElementById("userChip").style.display = ok ? "flex" : "none";
-      if (ok) {
-        document.getElementById("userAvatar").textContent = u.name[0].toUpperCase();
-        document.getElementById("userNameLabel").textContent = u.name;
-        document.getElementById("business").value = u.biz;
+      document.querySelectorAll(".channel-tab").forEach(btn => {
+        const active = btn.dataset.channel === state.activeChannel;
+        btn.className = active
+          ? "channel-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition"
+          : "channel-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition";
+      });
+    }
+
+    async function runAiGeneration() {
+      const btn = document.getElementById("generateAiBtn");
+      const btnText = document.getElementById("generateBtnText");
+      const name = document.getElementById("leadName").value.trim() || "Prospect";
+      const industry = document.getElementById("leadIndustry").value;
+      const email = document.getElementById("leadEmail").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim();
+      const message = document.getElementById("leadMessage").value.trim();
+
+      if (!message) {
+        showToast("Please enter a customer inquiry first.", "error");
+        return;
       }
-      updateEmbed();
-    }
-    document.getElementById("authForm").onsubmit = (e) => {
-      e.preventDefault();
-      localStorage.setItem("lf_user", JSON.stringify({
-        name: document.getElementById("authName").value.trim(),
-        biz: document.getElementById("authBiz").value.trim(),
-        email: document.getElementById("authEmail").value.trim()
-      }));
-      modal.classList.remove("open");
-      applyAuth();
-    };
-    document.getElementById("logoutBtn").onclick = () => { localStorage.removeItem("lf_user"); applyAuth(); };
-    applyAuth();
 
-    // Lead Intelligence Scorer
-    function analyzeLead(msg) {
-      const m = msg.toLowerCase();
-      let score = 68;
-      if (/(urgent|asap|today|emergency|leak|broken|immediately|now|tonight)/.test(m)) score += 24;
-      if (/(cash|pre-approved|replace|implant|quote|book|schedule|buy)/.test(m)) score += 12;
-      score = Math.min(99, score);
-      let estVal = 450;
-      if (/(roof|implant|remodel|replace|hvac)/.test(m)) estVal = 2400;
-      else if (/(house|home|buyer|realty|750k)/.test(m)) estVal = 8500;
-      else if (/(water heater|leak|plumb|dental|chipped)/.test(m)) estVal = 950;
-      return { score, estVal };
-    }
-
-    // Channel Switcher
-    function renderChannel(ch) {
-      activeChannel = ch;
-      document.querySelectorAll(".ch-btn").forEach(b => b.classList.toggle("active", b.dataset.ch === ch));
-      const waBtn = document.getElementById("waLaunchBtn");
-      waBtn.style.display = ch === "whatsapp" ? "inline-block" : "none";
-      if (ch === "email") {
-        document.getElementById("chTitle").textContent = "Subject: " + currentChannels.subject;
-        document.getElementById("chContent").textContent = currentChannels.email;
-      } else if (ch === "sms") {
-        document.getElementById("chTitle").textContent = "Instant SMS Auto-Text (160-char optimized)";
-        document.getElementById("chContent").textContent = currentChannels.sms;
-      } else if (ch === "whatsapp") {
-        document.getElementById("chTitle").textContent = "WhatsApp Instant Follow-Up";
-        document.getElementById("chContent").textContent = currentChannels.whatsapp;
-        waBtn.href = "https://wa.me/?text=" + encodeURIComponent(currentChannels.whatsapp);
-      } else {
-        document.getElementById("chTitle").textContent = "20-Second Voicemail Drop Script";
-        document.getElementById("chContent").textContent = currentChannels.voice;
-      }
-    }
-    document.querySelectorAll(".ch-btn").forEach(b => b.onclick = () => renderChannel(b.dataset.ch));
-    document.getElementById("copyChBtn").onclick = () => {
-      const txt = activeChannel === "email" ? `Subject: ${currentChannels.subject}\n\n${currentChannels.email}` : currentChannels[activeChannel];
-      navigator.clipboard.writeText(txt);
-      document.getElementById("copyChBtn").textContent = "✅ Copied!";
-      setTimeout(() => document.getElementById("copyChBtn").textContent = "📋 Copy Message", 1500);
-    };
-
-    // CRM & KPIs
-    function renderCRM() {
-      const logs = JSON.parse(localStorage.getItem("lf_crm") || "[]");
-      document.getElementById("kpiCount").textContent = logs.length;
-      const hot = logs.filter(l => l.score >= 80).length;
-      document.getElementById("kpiHot").textContent = hot;
-      const totalVal = logs.reduce((s, l) => s + (l.estVal || 0), 0);
-      document.getElementById("kpiValue").textContent = "$" + totalVal.toLocaleString();
-      if (logs.length) {
-        const avg = (logs.reduce((s, l) => s + parseFloat(l.time), 0) / logs.length).toFixed(1);
-        document.getElementById("kpiSpeed").textContent = avg + "s";
-        document.getElementById("crmList").innerHTML = logs.map(l =>
-          `<div class="crm-item">
-            <div><strong>${l.name}</strong> • ${l.business}<br/><span style="font-size:12px;color:var(--muted);">${l.subject}</span></div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <span class="score-pill">🔥 ${l.score}/100</span>
-              <span style="color:#fbbf24;font-weight:700;font-size:13px;">$${l.estVal}</span>
-              <span style="color:#34d399;font-weight:700;font-size:12px;">⚡ ${l.time}s</span>
-            </div>
-          </div>`
-        ).join("");
-      } else {
-        document.getElementById("crmList").innerHTML = '<p style="color:var(--muted);font-size:13px;">No leads captured yet. Run a test in the Live AI Engine tab to populate your CRM.</p>';
-      }
-    }
-    renderCRM();
-
-    document.getElementById("exportCsvBtn").onclick = () => {
-      const logs = JSON.parse(localStorage.getItem("lf_crm") || "[]");
-      if (!logs.length) return alert("No leads to export yet.");
-      const csv = "Name,Business,Score,EstValue,ResponseTimeSec,Subject\n" +
-        logs.map(l => `"${l.name}","${l.business}",${l.score},${l.estVal},${l.time},"${(l.subject || "").replace(/"/g,'""')}"`).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      a.download = "leadflash_leads.csv";
-      a.click();
-    };
-    document.getElementById("clearCrmBtn").onclick = () => { localStorage.removeItem("lf_crm"); renderCRM(); };
-
-    // ROI Calculator
-    function updateROI() {
-      const leads = +document.getElementById("rLeads").value;
-      const job = +document.getElementById("rJob").value;
-      const hrs = +document.getElementById("rHours").value;
-      document.getElementById("rLeadsVal").textContent = leads + " leads/mo";
-      document.getElementById("rJobVal").textContent = "$" + job.toLocaleString();
-      document.getElementById("rHoursVal").textContent = hrs + (hrs === 1 ? " hour" : " hours");
-      const leakRate = Math.min(0.45, 0.12 + hrs * 0.014);
-      const lost = Math.round(leads * 0.25 * leakRate * job);
-      const gain = Math.round(lost * 0.65);
-      document.getElementById("roiLost").textContent = "$" + lost.toLocaleString() + "/mo";
-      document.getElementById("roiGain").textContent = "+$" + gain.toLocaleString() + "/mo";
-      document.getElementById("roiPayback").textContent = gain > 0 ? Math.max(1, Math.round(199 / (gain / 30))) + " days" : "1 Job";
-    }
-    ["rLeads", "rJob", "rHours"].forEach(id => document.getElementById(id).oninput = updateROI);
-    updateROI();
-
-    // Embed Generator
-    function updateEmbed() {
-      const biz = document.getElementById("business").value.trim() || "Your Business";
-      const link = document.getElementById("bookingLink").value.trim() || "https://calendly.com/your-link";
-      const code = `<!-- LeadFlash AI 15-Second Auto-Responder Widget -->
-<form id="lf-widget" style="max-width:420px;font-family:sans-serif;display:grid;gap:8px;">
-  <input name="name" placeholder="Your Name" required style="padding:10px;border:1px solid #ccc;border-radius:6px;" />
-  <input name="email" type="email" placeholder="Your Email" required style="padding:10px;border:1px solid #ccc;border-radius:6px;" />
-  <textarea name="message" placeholder="How can we help?" required style="padding:10px;border:1px solid #ccc;border-radius:6px;"></textarea>
-  <button type="submit" style="padding:12px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Get Instant Quote</button>
-</form>
-<script>
-document.getElementById("lf-widget").onsubmit = async (e) => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  await fetch("${API_URL}", {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ ...f, business: "${biz}", bookingLink: "${link}", sendRealEmail: true })
-  });
-  alert("Thanks! Check your inbox—we just sent your instant response.");
-  e.target.reset();
-};
-<\/script>`;
-      document.getElementById("embedSnippet").textContent = code;
-    }
-    document.getElementById("copyEmbedBtn").onclick = () => {
-      navigator.clipboard.writeText(document.getElementById("embedSnippet").textContent);
-      document.getElementById("copyEmbedBtn").textContent = "✅ Embed Code Copied!";
-      setTimeout(() => document.getElementById("copyEmbedBtn").textContent = "📋 Copy Embed Code", 1500);
-    };
-
-    // Submit Live AI Request
-    document.getElementById("leadForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("submitBtn");
-      const errBox = document.getElementById("errBox");
-      const resultWrap = document.getElementById("resultWrap");
-      errBox.style.display = "none";
       btn.disabled = true;
-      btn.textContent = "⚡ Analyzing Lead & Generating Omnichannel Replies...";
-      const t0 = performance.now();
+      btnText.textContent = "Generating 4-Channel AI Replies...";
+      const startTime = performance.now();
+
+      let result = buildLocalAiReply(name, industry, message);
 
       try {
-        const payload = {
-          business: document.getElementById("business").value.trim(),
-          name: document.getElementById("name").value.trim(),
-          email: document.getElementById("email").value.trim(),
-          bookingLink: document.getElementById("bookingLink").value.trim(),
-          message: document.getElementById("message").value.trim(),
-          sendRealEmail: document.getElementById("sendRealEmail").checked
-        };
-
-        const res = await fetch(API_URL, {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        const res = await fetch(BACKEND_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "generate",
+            leadName: name,
+            industry,
+            email,
+            phone,
+            message
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        if (res.ok) {
+          const data = await res.json();
+          const elapsed = ((performance.now() - startTime) / 1000).toFixed(1) + "s";
+          if (data && (data.email || data.reply)) {
+            result.email = data.email || data.reply || result.email;
+            result.sms = data.sms || result.sms;
+            result.whatsapp = data.whatsapp || result.whatsapp;
+            result.voicemail = data.voicemail || result.voicemail;
+            result.score = data.score || result.score;
+            result.estValue = data.estValue || result.estValue;
+            result.speed = elapsed;
+          }
+        }
+      } catch (err) {}
+
+      state.outputs = {
+        email: result.email,
+        sms: result.sms,
+        whatsapp: result.whatsapp,
+        voicemail: result.voicemail
+      };
+
+      document.getElementById("outScore").textContent = result.score;
+      document.getElementById("outPriority").textContent = result.priority;
+      document.getElementById("outValue").textContent = result.estValue;
+      document.getElementById("outSpeed").textContent = result.speed;
+      renderActiveChannel();
+
+      const newLead = {
+        id: Date.now(),
+        name,
+        niche: industry,
+        score: Number(result.score),
+        value: result.estValue,
+        status: Number(result.score) >= 85 ? "HOT" : "WARM"
+      };
+      state.leads = [newLead, ...state.leads.filter(l => l.name !== name)].slice(0, 20);
+      renderCrm();
+
+      btn.disabled = false;
+      btnText.textContent = "Generate 4-Channel AI Reply & Score";
+      showToast(`4-channel reply generated in ${result.speed} & logged to CRM!`);
+    }
+
+    async function sendLiveEmail() {
+      const email = document.getElementById("leadEmail").value.trim();
+      const name = document.getElementById("leadName").value.trim() || "Prospect";
+      if (!email || !email.includes("@")) {
+        showToast("Enter a valid Lead Email address first.", "error");
+        return;
+      }
+      showToast("Dispatching live email via backend...");
+      try {
+        await fetch(BACKEND_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "send_email",
+            to: email,
+            leadName: name,
+            subject: `Priority Response from ${state.brandName}`,
+            body: state.outputs.email
+          })
+        });
+        showToast(`Live email dispatched to ${email}!`);
+      } catch (err) {
+        showToast("Could not reach email backend.", "error");
+      }
+    }
+
+    function renderCrm() {
+      const filter = document.getElementById("crmFilter").value;
+      const tbody = document.getElementById("crmTableBody");
+      const filtered = state.leads.filter(l => {
+        if (filter === "HOT") return l.score >= 85;
+        if (filter === "BOOKED") return l.status === "BOOKED";
+        return true;
+      });
+      document.getElementById("crmCount").textContent = filtered.length;
+      tbody.innerHTML = filtered.map(l => `
+        <tr class="hover:bg-slate-900/60 transition">
+          <td class="py-2.5 pr-3 font-semibold text-white">${l.name}</td>
+          <td class="py-2.5 pr-3 text-slate-300">${l.niche}</td>
+          <td class="py-2.5 pr-3 font-extrabold text-emerald-400">${l.score}/100</td>
+          <td class="py-2.5 pr-3 font-semibold text-white">${l.value}</td>
+          <td class="py-2.5">
+            <button type="button" data-lead-id="${l.id}" class="toggle-status-btn px-2 py-0.5 rounded-full text-[10px] font-bold ${l.status === 'BOOKED' ? 'bg-cyan-500/20 text-cyan-300' : 'bg-emerald-500/20 text-emerald-300'}">${l.status}</button>
+          </td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll(".toggle-status-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.leadId);
+          const item = state.leads.find(x => x.id === id);
+          if (item) {
+            item.status = item.status === "BOOKED" ? "HOT" : "BOOKED";
+            renderCrm();
+          }
+        });
+      });
+    }
+
+    function exportCrmCsv() {
+      const rows = [["Name", "Niche", "Score", "Estimated Value", "Status"]];
+      state.leads.forEach(l => rows.push([l.name, l.niche, l.score, l.value, l.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "leadflash-crm-leads.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CRM leads exported to CSV!");
+    }
+
+    function updateEmbedCode() {
+      const brand = document.getElementById("embedBrandInput").value.trim() || "LeadFlash AI";
+      const cta = document.getElementById("embedCtaInput").value.trim() || "Get Instant Quote";
+      const snippet = `<!-- ${brand} 1-Click Speed-to-Lead Widget -->\n<script>\n(function(){var b=document.createElement('button');b.innerText='${cta.replace(/'/g, "\\'")}';b.style.cssText='position:fixed;bottom:20px;right:20px;z-index:9999;background:#10b981;color:#060913;font-weight:800;padding:12px 20px;border-radius:999px;border:none;cursor:pointer;box-shadow:0 10px 25px rgba(16,185,129,.4)';b.onclick=function(){window.open('https://salahelhamouni7-creator.github.io/leadflash-ai/?brand=${encodeURIComponent(brand)}#demo','_blank');};document.body.appendChild(b);})();\n<\/script>`;
+      document.getElementById("embedCodeBox").textContent = snippet;
+    }
+
+    function openApplyModal(planName) {
+      if (planName) document.getElementById("appPlan").value = planName;
+      document.getElementById("applyFormWrapper").classList.remove("hidden");
+      document.getElementById("applySuccessBox").classList.add("hidden");
+      document.getElementById("applyModal").classList.remove("hidden");
+    }
+
+    function closeApplyModal() {
+      document.getElementById("applyModal").classList.add("hidden");
+    }
+
+    document.getElementById("mobileMenuToggle").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach(link => {
+      link.addEventListener("click", () => document.getElementById("mobileMenu").classList.add("hidden"));
+    });
+
+    document.getElementById("topBarApplyBtn").addEventListener("click", () => openApplyModal("Agency White-Label License ($2,500 one-time)"));
+    document.getElementById("navBookBtn").addEventListener("click", () => openApplyModal("Done-For-You System ($2,000 one-time)"));
+    document.getElementById("heroAgencyBtn").addEventListener("click", () => openApplyModal("Agency White-Label License ($2,500 one-time)"));
+    document.getElementById("roiRecoverBtn").addEventListener("click", () => openApplyModal("Done-For-You System ($2,000 one-time)"));
+    document.querySelectorAll(".plan-apply-btn").forEach(btn => {
+      btn.addEventListener("click", () => openApplyModal(btn.dataset.plan));
+    });
+    document.getElementById("closeApplyModal").addEventListener("click", closeApplyModal);
+    document.getElementById("doneSuccessBtn").addEventListener("click", closeApplyModal);
+
+    document.getElementById("highTicketForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById("submitAppBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting Application...";
+
+      const payload = {
+        action: "high_ticket_application",
+        plan: document.getElementById("appPlan").value,
+        name: document.getElementById("appName").value.trim(),
+        email: document.getElementById("appEmail").value.trim(),
+        company: document.getElementById("appCompany").value.trim(),
+        website: document.getElementById("appWebsite").value.trim(),
+        notes: document.getElementById("appNotes").value.trim(),
+        to: FOUNDER_EMAIL,
+        subject: `NEW HIGH-TICKET LEAD: ${document.getElementById("appPlan").value} - ${document.getElementById("appCompany").value.trim()}`,
+        body: `Plan: ${document.getElementById("appPlan").value}\nName: ${document.getElementById("appName").value.trim()}\nEmail: ${document.getElementById("appEmail").value.trim()}\nCompany: ${document.getElementById("appCompany").value.trim()}\nWebsite: ${document.getElementById("appWebsite").value.trim()}\nNotes: ${document.getElementById("appNotes").value.trim()}`
+      };
+
+      try {
+        await fetch(BACKEND_URL, {
+          method: "POST",
+          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        const data = await res.json();
-        const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
-        if (!data.ok) throw new Error(data.error || "API error");
+      } catch (err) {}
 
-        const intel = analyzeLead(payload.message);
-        currentChannels = {
-          subject: data.subject,
-          email: data.body,
-          sms: `Hi ${payload.name}, this is ${payload.business}! Just saw your urgent request & sent full details to your inbox. Grab the fastest slot here: ${payload.bookingLink || "Reply YES to book"}`,
-          whatsapp: `Hi ${payload.name} 👋 Thanks for reaching out to *${payload.business}*! We saw your message right away and can help. Book your priority slot here: ${payload.bookingLink || "Reply here anytime"}`,
-          voice: `"Hey ${payload.name}, this is ${payload.business} calling right back about your request. I just texted and emailed you our earliest opening—tap that link or call me back anytime so we can get this taken care of today!"`
-        };
+      document.getElementById("applySuccessText").textContent = `Thank you, ${payload.name}! Your request for "${payload.plan}" has been routed directly to our founder desk. Expect a personal reply at ${payload.email} within 2 hours.`;
+      document.getElementById("mailtoFallbackLink").href = `mailto:${FOUNDER_EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+      document.getElementById("applyFormWrapper").classList.add("hidden");
+      document.getElementById("applySuccessBox").classList.remove("hidden");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Priority Application";
+      showToast("High-ticket application sent!");
+    });
 
-        document.getElementById("intelSpeed").textContent = "⚡ " + elapsed + "s";
-        document.getElementById("intelScore").textContent = `🔥 ${intel.score}/100`;
-        document.getElementById("intelValue").textContent = "~$" + intel.estVal.toLocaleString();
-        document.getElementById("intelStatus").textContent = payload.sendRealEmail && payload.email ? "Sent to Inbox ✅" : "Ready to Send ✅";
+    function openWlModal() {
+      document.getElementById("wlBrandInput").value = state.brandName;
+      document.getElementById("wlModal").classList.remove("hidden");
+    }
+    document.getElementById("openWhiteLabelBtn").addEventListener("click", openWlModal);
+    document.getElementById("mobileWhiteLabelBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.add("hidden");
+      openWlModal();
+    });
+    document.getElementById("closeWlModal").addEventListener("click", () => document.getElementById("wlModal").classList.add("hidden"));
+    document.getElementById("applyWlBrandBtn").addEventListener("click", () => {
+      applyBrand(document.getElementById("wlBrandInput").value);
+      document.getElementById("wlModal").classList.add("hidden");
+      showToast(`White-Label preview active for ${state.brandName}!`);
+    });
+    document.getElementById("copyWlLinkBtn").addEventListener("click", () => {
+      const b = document.getElementById("wlBrandInput").value.trim() || "LeadFlash AI";
+      const url = `https://salahelhamouni7-creator.github.io/leadflash-ai/?brand=${encodeURIComponent(b)}`;
+      copyText(url, "White-Label preview URL");
+    });
 
-        renderChannel("email");
-        resultWrap.style.display = "block";
+    ["roiLeads", "roiJobVal", "roiDelay"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateRoi);
+    });
 
-        const logs = JSON.parse(localStorage.getItem("lf_crm") || "[]");
-        logs.unshift({ name: payload.name, business: payload.business, subject: data.subject, score: intel.score, estVal: intel.estVal, time: elapsed });
-        localStorage.setItem("lf_crm", JSON.stringify(logs.slice(0, 25)));
-        renderCRM();
-      } catch (err) {
-        errBox.textContent = "Error: " + err.message;
-        errBox.style.display = "block";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "⚡ Fire 15-Second Omnichannel AI Response";
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("leadName").value = p.name;
+        document.getElementById("leadIndustry").value = p.industry;
+        document.getElementById("leadEmail").value = p.email;
+        document.getElementById("leadPhone").value = p.phone;
+        document.getElementById("leadMessage").value = p.message;
+        runAiGeneration();
+      });
+    });
+
+    document.querySelectorAll(".channel-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeChannel = btn.dataset.channel;
+        renderActiveChannel();
+      });
+    });
+
+    document.getElementById("generateAiBtn").addEventListener("click", runAiGeneration);
+    document.getElementById("copyOutputBtn").addEventListener("click", () => copyText(state.outputs[state.activeChannel], "AI Reply"));
+    document.getElementById("sendLiveEmailBtn").addEventListener("click", sendLiveEmail);
+
+    document.getElementById("voiceMicBtn").addEventListener("click", () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast("Voice recognition is supported on Chrome/Android browsers.", "error");
+        return;
       }
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      document.getElementById("voiceMicLabel").textContent = "Listening...";
+      rec.onresult = (ev) => {
+        const transcript = ev.results[0][0].transcript;
+        document.getElementById("leadMessage").value = transcript;
+        document.getElementById("voiceMicLabel").textContent = "Voice-to-Lead";
+        showToast("Voice lead captured!");
+      };
+      rec.onerror = () => {
+        document.getElementById("voiceMicLabel").textContent = "Voice-to-Lead";
+        showToast("Could not capture voice. Check mic permission.", "error");
+      };
+      rec.start();
+    });
+
+    document.getElementById("embedBrandInput").addEventListener("input", updateEmbedCode);
+    document.getElementById("embedCtaInput").addEventListener("input", updateEmbedCode);
+    document.getElementById("copyEmbedBtn").addEventListener("click", () => copyText(document.getElementById("embedCodeBox").textContent, "Embed code"));
+    document.getElementById("crmFilter").addEventListener("change", renderCrm);
+    document.getElementById("exportCsvBtn").addEventListener("click", exportCrmCsv);
+
+    initUrlBrand();
+    updateRoi();
+    const initReply = buildLocalAiReply(
+      document.getElementById("leadName").value,
+      document.getElementById("leadIndustry").value,
+      document.getElementById("leadMessage").value
+    );
+    state.outputs = {
+      email: initReply.email,
+      sms: initReply.sms,
+      whatsapp: initReply.whatsapp,
+      voicemail: initReply.voicemail
     };
+    renderActiveChannel();
+    updateEmbedCode();
+    renderCrm();
   </script>
 </body>
 </html>
