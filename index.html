@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,97 +12,163 @@
   <link rel="manifest" href='data:application/manifest+json,{"name":"LeadFlash AI Command Center","short_name":"LeadFlash AI","start_url":".","display":"standalone","background_color":"#050814","theme_color":"#38bdf8","icons":[{"src":"data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230284c7%27/><text x=%2750%27 y=%2768%27 font-size=%2754%27 text-anchor=%27middle%27 fill=%27white%27>⚡</text></svg>","sizes":"512x512","type":"image/svg+xml"}]}' />
   <title>LeadFlash AI — Autonomous 15-Second Revenue Recovery Engine</title>
   <style>
-    :root { --bg:#050814; --surface:rgba(15,23,42,0.78); --surface-solid:#0f172a; --surface-2:#16213a; --border:rgba(148,163,184,0.16); --border-glow:rgba(56,189,248,0.45); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; --amber:#f59e0b; --red:#f43f5e; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
-    body { background:radial-gradient(circle at 15% 0%,rgba(56,189,248,0.14),transparent 42%),radial-gradient(circle at 85% 15%,rgba(129,140,248,0.14),transparent 45%),var(--bg); color:var(--text); line-height:1.55; min-height:100vh; }
-    .navbar { position:sticky; top:0; z-index:60; background:rgba(5,8,20,0.85); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); padding:12px 16px; }
-    .nav-inner { max-width:1080px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:#fff; text-decoration:none; }
-    .brand-icon { width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg,#0ea5e9,#6366f1); display:grid; place-items:center; font-size:16px; }
-    .live-pill { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#34d399; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:3px 9px; border-radius:999px; }
-    .dot { width:7px; height:7px; border-radius:50%; background:#10b981; animation:pulse 1.6s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
-    .nav-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .btn { border:none; border-radius:9px; padding:8px 14px; font-size:13px; font-weight:700; cursor:pointer; }
-    .btn-ghost { background:rgba(255,255,255,0.04); color:var(--text); border:1px solid var(--border); }
-    .btn-primary { background:linear-gradient(135deg,#0284c7,#4f46e5); color:#fff; }
-    .user-chip { display:none; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--border); padding:4px 10px; border-radius:999px; font-size:12px; }
-    .avatar { width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,#38bdf8,#818cf8); display:grid; place-items:center; font-weight:800; color:#050814; }
-    .container { max-width:1080px; margin:0 auto; padding:28px 16px 80px; }
-    .hero { text-align:center; max-width:780px; margin:0 auto 28px; }
-    .hero h1 { font-size:clamp(28px,5.2vw,48px); font-weight:900; line-height:1.1; margin:14px 0; }
-    .hero h1 span { background:linear-gradient(90deg,#38bdf8,#818cf8,#34d399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .hero p { color:var(--muted); font-size:16px; max-width:620px; margin:0 auto; }
-    .tabs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:22px 0; }
-    .tab-btn { background:var(--surface); border:1px solid var(--border); color:var(--muted); padding:10px 15px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; }
-    .tab-btn.active { background:rgba(56,189,248,0.14); border-color:var(--accent); color:#fff; }
-    .panel { display:none; }
-    .panel.active { display:block; }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:20px; }
-    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:15px; }
-    .kpi small { font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700; }
-    .kpi strong { display:block; font-size:25px; font-weight:800; margin-top:4px; }
-    .kpi .delta { font-size:12px; color:var(--green); font-weight:600; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:20px; }
-    .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
-    .card h2 { font-size:18px; font-weight:800; }
-    .presets { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
-    .preset { background:rgba(255,255,255,0.04); border:1px solid var(--border); color:#cbd5e1; padding:5px 10px; border-radius:999px; font-size:12px; cursor:pointer; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:12px; }
-    label { display:block; font-size:12px; color:var(--muted); margin-bottom:5px; font-weight:600; }
-    input, textarea { width:100%; background:rgba(5,8,20,0.85); border:1px solid var(--border); color:var(--text); padding:11px 12px; border-radius:10px; font-size:14px; outline:none; }
-    input:focus, textarea:focus { border-color:var(--accent); }
-    textarea { min-height:86px; resize:vertical; }
-    .msg-row { position:relative; }
-    .mic-btn { position:absolute; right:10px; bottom:10px; background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.4); color:#38bdf8; padding:5px 10px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; }
-    .mic-btn.recording { background:rgba(244,63,94,0.22); border-color:var(--red); color:#fda4af; }
-    .check { display:flex; align-items:center; gap:8px; margin:12px 0 16px; font-size:13px; color:#cbd5e1; cursor:pointer; }
-    .check input { width:auto; }
-    .btn-launch { width:100%; padding:14px; font-size:15px; font-weight:800; border-radius:11px; border:none; background:linear-gradient(135deg,#0284c7,#4f46e5); color:#fff; cursor:pointer; }
-    .btn-launch:disabled { opacity:0.6; cursor:not-allowed; }
-    .err { display:none; margin-top:12px; padding:10px 12px; border-radius:8px; background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.35); color:#fda4af; font-size:13px; }
-    .result-wrap { display:none; margin-top:20px; border-top:1px solid var(--border); padding-top:20px; }
-    .intel-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin-bottom:14px; }
-    .intel-box { background:rgba(5,8,20,0.8); border:1px solid var(--border); border-radius:10px; padding:12px; }
-    .intel-box small { display:block; font-size:11px; color:var(--muted); }
-    .intel-box strong { font-size:16px; }
-    .hot { color:#fb7185; } .warm { color:#fbbf24; } .fast { color:#34d399; }
-    .channel-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
-    .ch-btn { background:rgba(255,255,255,0.04); border:1px solid var(--border); color:var(--muted); padding:7px 12px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; }
-    .ch-btn.active { background:var(--accent); color:#050814; border-color:var(--accent); }
-    .ch-box { background:rgba(5,8,20,0.9); border:1px solid var(--border-glow); border-radius:12px; padding:16px; }
-    .ch-content { white-space:pre-wrap; font-size:14px; color:#e2e8f0; margin-top:8px; }
-    .ch-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-    .slider-row { margin-bottom:16px; }
-    .slider-top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; }
-    .slider-top strong { color:var(--accent); }
-    input[type="range"] { padding:0; height:6px; accent-color:#38bdf8; cursor:pointer; }
-    .roi-result { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:16px; }
-    .roi-card { background:rgba(5,8,20,0.85); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center; }
-    .roi-card strong { display:block; font-size:26px; margin:4px 0; }
-    .code-box { background:#03060f; border:1px solid var(--border); border-radius:10px; padding:14px; font-family:monospace; font-size:12px; color:#7dd3fc; overflow-x:auto; white-space:pre; margin:10px 0; }
-    .crm-list { display:grid; gap:10px; }
-    .crm-item { background:rgba(5,8,20,0.75); border:1px solid var(--border); border-radius:10px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-    .score-pill { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(244,63,94,0.16); color:#fda4af; }
-    .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-top:14px; }
-    .plan { background:rgba(5,8,20,0.85); border:1px solid var(--border); border-radius:14px; padding:22px; display:flex; flex-direction:column; }
-    .plan.featured { border-color:var(--accent); }
-    .price { font-size:34px; font-weight:900; margin:8px 0; }
-    .price span { font-size:13px; color:var(--muted); font-weight:500; }
-    .plan ul { list-style:none; margin:12px 0 20px; font-size:13px; color:#cbd5e1; }
-    .plan li { margin-bottom:8px; }
-    .cta-link { margin-top:auto; display:block; text-align:center; text-decoration:none; padding:12px; border-radius:10px; font-weight:800; font-size:14px; background:linear-gradient(135deg,#10b981,#059669); color:#022c22; }
-    .modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.78); z-index:100; place-items:center; padding:16px; }
-    .modal-bg.open { display:grid; }
-    .modal { width:100%; max-width:400px; background:var(--surface-solid); border:1px solid var(--border); border-radius:16px; padding:22px; }
-    .modal h3 { margin-bottom:14px; }
-    .modal .field { margin-bottom:12px; }
+    :root {
+      --bg: #050814;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #0f172a;
+      --surface-2: #16213a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at 15% 0%, rgba(56,189,248,0.14), transparent 42%),
+                  radial-gradient(circle at 85% 15%, rgba(129,140,248,0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(5, 8, 20, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .nav-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; letter-spacing: -0.3px; }
+    .brand-icon { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #0ea5e9, #6366f1); display: grid; place-items: center; font-size: 16px; box-shadow: 0 0 18px rgba(56,189,248,0.35); }
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #34d399; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); padding: 3px 9px; border-radius: 999px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { border: none; border-radius: 9px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; transition: transform .15s, opacity .15s, border-color .15s; }
+    .btn:active { transform: scale(0.98); }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; box-shadow: 0 4px 16px rgba(56,189,248,0.25); }
+    .btn-primary:hover { opacity: 0.92; }
+    .user-chip { display: none; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+    .avatar { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #818cf8); display: grid; place-items: center; font-weight: 800; color: #050814; }
+
+    /* Layout */
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 16px 80px; }
+    .hero { text-align: center; max-width: 780px; margin: 0 auto 30px; }
+    .hero h1 { font-size: clamp(30px, 5.2vw, 50px); font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin: 14px 0 14px; }
+    .hero h1 span { background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 620px; margin: 0 auto; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
+    .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: rgba(56,189,248,0.14); border-color: var(--accent); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* KPI Strip */
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; backdrop-filter: blur(10px); }
+    .kpi small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; }
+    .kpi strong { display: block; font-size: 26px; font-weight: 800; margin-top: 4px; }
+    .kpi .delta { font-size: 12px; color: var(--green); font-weight: 600; }
+
+    /* Cards & Forms */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px; backdrop-filter: blur(12px); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .card h2 { font-size: 18px; font-weight: 800; }
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #cbd5e1; padding: 5px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; }
+    .preset:hover { border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, textarea, select {
+      width: 100%; background: rgba(5, 8, 20, 0.85); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 12px; border-radius: 10px; font-size: 14px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.12); }
+    textarea { min-height: 86px; resize: vertical; }
+    .msg-row { position: relative; }
+    .mic-btn {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.4);
+      color: #38bdf8; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .mic-btn.recording { background: rgba(244,63,94,0.22); border-color: var(--red); color: #fda4af; }
+    .check { display: flex; align-items: center; gap: 8px; margin: 12px 0 16px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
+    .check input { width: auto; }
+    .btn-launch { width: 100%; padding: 14px; font-size: 15px; font-weight: 800; border-radius: 11px; border: none; background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(56,189,248,0.28); }
+    .btn-launch:disabled { opacity: 0.6; cursor: not-allowed; }
+    .err { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.35); color: #fda4af; font-size: 13px; }
+
+    /* AI Intelligence Result */
+    .result-wrap { display: none; margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
+    .intel-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .intel-box { background: rgba(5,8,20,0.8); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .intel-box small { display: block; font-size: 11px; color: var(--muted); }
+    .intel-box strong { font-size: 16px; }
+    .hot { color: #fb7185; }
+    .warm { color: #fbbf24; }
+    .fast { color: #34d399; }
+
+    .channel-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ch-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .ch-btn.active { background: var(--accent); color: #050814; border-color: var(--accent); }
+    .ch-box { background: rgba(5,8,20,0.9); border: 1px solid var(--border-glow); border-radius: 12px; padding: 16px; }
+    .ch-content { white-space: pre-wrap; font-size: 14px; color: #e2e8f0; margin-top: 8px; }
+    .ch-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* ROI Calculator */
+    .slider-row { margin-bottom: 16px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .slider-top strong { color: var(--accent); }
+    input[type="range"] { padding: 0; height: 6px; accent-color: #38bdf8; cursor: pointer; }
+    .roi-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+    .roi-card { background: rgba(5,8,20,0.85); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+    .roi-card strong { display: block; font-size: 28px; margin: 4px 0; }
+
+    /* Embed Code */
+    .code-box { background: #03060f; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #7dd3fc; overflow-x: auto; white-space: pre; margin: 10px 0; }
+
+    /* CRM Table */
+    .crm-list { display: grid; gap: 10px; }
+    .crm-item { background: rgba(5,8,20,0.75); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .score-pill { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(244,63,94,0.16); color: #fda4af; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+    .plan { background: rgba(5,8,20,0.85); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; }
+    .plan.featured { border-color: var(--accent); box-shadow: 0 0 28px rgba(56,189,248,0.12); }
+    .price { font-size: 34px; font-weight: 900; margin: 8px 0; }
+    .price span { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .plan ul { list-style: none; margin: 12px 0 20px; font-size: 13px; color: #cbd5e1; }
+    .plan li { margin-bottom: 8px; }
+    .cta-link { margin-top: auto; display: block; text-align: center; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 14px; background: linear-gradient(135deg, #10b981, #059669); color: #022c22; }
+
+    /* Modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 100; place-items: center; padding: 16px; }
+    .modal-bg.open { display: grid; }
+    .modal { width: 100%; max-width: 400px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .modal h3 { margin-bottom: 14px; }
+    .modal .field { margin-bottom: 12px; }
   </style>
 </head>
 <body>
   <nav class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="#"><span class="brand-icon">⚡</span><span>LeadFlash AI</span><span class="live-pill"><span class="dot"></span>LIVE</span></a>
+      <a class="brand" href="#">
+        <span class="brand-icon">⚡</span>
+        <span>LeadFlash AI</span>
+        <span class="live-pill"><span class="dot"></span>LIVE ENGINE</span>
+      </a>
       <div class="nav-actions">
         <button class="btn btn-ghost" id="installBtn">📲 Install App</button>
         <button class="btn btn-ghost" id="loginOpenBtn">Log in</button>
@@ -122,10 +190,10 @@
     </section>
 
     <div class="kpis">
-      <div class="kpi"><small>Avg AI Speed</small><strong id="kpiSpeed">4.2s</strong><span class="delta">99.4% faster than avg</span></div>
+      <div class="kpi"><small>Avg AI Speed</small><strong id="kpiSpeed">4.2s</strong><span class="delta">99.4% faster than industry avg</span></div>
       <div class="kpi"><small>Leads Processed</small><strong id="kpiCount">0</strong><span class="delta">Saved in live CRM</span></div>
       <div class="kpi"><small>Hot Leads (80+)</small><strong id="kpiHot">0</strong><span class="delta">Instant priority flagged</span></div>
-      <div class="kpi"><small>Est. Pipeline Saved</small><strong id="kpiValue">$0</strong><span class="delta">Auto-calculated</span></div>
+      <div class="kpi"><small>Est. Pipeline Saved</small><strong id="kpiValue">$0</strong><span class="delta">Auto-calculated per lead</span></div>
     </div>
 
     <div class="tabs">
@@ -135,18 +203,21 @@
       <button class="tab-btn" data-tab="crm">📊 Live Leads CRM</button>
     </div>
 
+    <!-- TAB 1: LIVE ENGINE -->
     <section class="panel active" id="tab-engine">
       <div class="card">
         <div class="card-head">
           <h2>⚡ Autonomous Lead Response Simulator</h2>
-          <span style="font-size:12px;color:var(--muted);">Pick a preset or speak your lead</span>
+          <span style="font-size:12px;color:var(--muted);">Click a preset or speak your lead inquiry</span>
         </div>
+
         <div class="presets">
           <button type="button" class="preset" data-preset="plumbing">🔧 Emergency Plumber</button>
           <button type="button" class="preset" data-preset="dental">🦷 Dental Implant</button>
           <button type="button" class="preset" data-preset="roofing">🏠 Roof Storm Leak</button>
           <button type="button" class="preset" data-preset="realestate">🔑 Cash Home Buyer</button>
         </div>
+
         <form id="leadForm">
           <div class="grid">
             <div><label>Your Business Name</label><input id="business" value="Apex Plumbing & Heating" required /></div>
@@ -154,12 +225,18 @@
             <div><label>Customer Email (Optional — real inbox test)</label><input id="email" type="email" placeholder="you@example.com" /></div>
             <div><label>Booking Calendar Link</label><input id="bookingLink" value="https://calendly.com/apex-plumbing" /></div>
           </div>
+
           <div class="msg-row">
             <label>Incoming Customer Lead Message</label>
             <textarea id="message" required>Hi, my water heater started leaking badly in the basement this morning. Do you have a technician available today for an urgent repair or replacement?</textarea>
             <button type="button" class="mic-btn" id="micBtn">🎙️ Speak Lead</button>
           </div>
-          <label class="check"><input type="checkbox" id="sendRealEmail" /> Send the actual Gemini AI email directly to the email address above</label>
+
+          <label class="check">
+            <input type="checkbox" id="sendRealEmail" />
+            Send the actual Gemini AI email directly to the email address above
+          </label>
+
           <button class="btn-launch" id="submitBtn" type="submit">⚡ Fire 15-Second Omnichannel AI Response</button>
           <div class="err" id="errBox"></div>
         </form>
@@ -171,12 +248,14 @@
             <div class="intel-box"><small>Est. Job Value</small><strong class="warm" id="intelValue">—</strong></div>
             <div class="intel-box"><small>Delivery Status</small><strong class="fast" id="intelStatus">—</strong></div>
           </div>
+
           <div class="channel-tabs">
             <button type="button" class="ch-btn active" data-ch="email">📧 AI Email</button>
             <button type="button" class="ch-btn" data-ch="sms">💬 Instant SMS</button>
             <button type="button" class="ch-btn" data-ch="whatsapp">📱 WhatsApp</button>
-            <button type="button" class="ch-btn" data-ch="voice">📞 20s Voicemail</button>
+            <button type="button" class="ch-btn" data-ch="voice">📞 20s Voicemail Script</button>
           </div>
+
           <div class="ch-box">
             <strong id="chTitle"></strong>
             <div class="ch-content" id="chContent"></div>
@@ -189,29 +268,56 @@
       </div>
     </section>
 
+    <!-- TAB 2: ROI CALCULATOR -->
     <section class="panel" id="tab-roi">
       <div class="card">
         <h2>💸 How Much Revenue Are Slow Replies Costing You?</h2>
-        <div class="slider-row"><div class="slider-top"><span>Monthly Website Leads</span><strong id="rLeadsVal">60 leads/mo</strong></div><input type="range" id="rLeads" min="10" max="300" step="5" value="60" /></div>
-        <div class="slider-row"><div class="slider-top"><span>Average Customer Job Value</span><strong id="rJobVal">$650</strong></div><input type="range" id="rJob" min="100" max="5000" step="50" value="650" /></div>
-        <div class="slider-row"><div class="slider-top"><span>Current Avg Reply Time</span><strong id="rHoursVal">4 hours</strong></div><input type="range" id="rHours" min="1" max="24" step="1" value="4" /></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Move the sliders to match your local business and see how much money slips to faster competitors every month.</p>
+
+        <div class="slider-row">
+          <div class="slider-top"><span>Monthly Website Leads</span><strong id="rLeadsVal">60 leads/mo</strong></div>
+          <input type="range" id="rLeads" min="10" max="300" step="5" value="60" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Average Customer Job Value</span><strong id="rJobVal">$650</strong></div>
+          <input type="range" id="rJob" min="100" max="5000" step="50" value="650" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Current Avg Reply Time</span><strong id="rHoursVal">4 hours</strong></div>
+          <input type="range" id="rHours" min="1" max="24" step="1" value="4" />
+        </div>
+
         <div class="roi-result">
-          <div class="roi-card"><small style="color:var(--muted);">Monthly Revenue Leakage</small><strong style="color:var(--red);" id="roiLost">$0</strong></div>
-          <div class="roi-card"><small style="color:var(--muted);">Recoverable With LeadFlash AI</small><strong style="color:var(--green);" id="roiGain">$0</strong></div>
-          <div class="roi-card"><small style="color:var(--muted);">Payback on $199 Setup</small><strong style="color:var(--accent);" id="roiPayback">1 Job</strong></div>
+          <div class="roi-card">
+            <small style="color:var(--muted);">Estimated Monthly Leakage</small>
+            <strong style="color:var(--red);" id="roiLost">$0</strong>
+            <span style="font-size:12px;color:var(--muted);">Lost to first-to-reply competitors</span>
+          </div>
+          <div class="roi-card">
+            <small style="color:var(--muted);">Recoverable With LeadFlash AI</small>
+            <strong style="color:var(--green);" id="roiGain">$0</strong>
+            <span style="font-size:12px;color:var(--muted);">Extra monthly revenue potential</span>
+          </div>
+          <div class="roi-card">
+            <small style="color:var(--muted);">Payback on $199 Setup</small>
+            <strong style="color:var(--accent);" id="roiPayback">1 Job</strong>
+            <span style="font-size:12px;color:var(--muted);">Zero recurring SaaS fees</span>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- TAB 3: EMBED WIDGET -->
     <section class="panel" id="tab-embed">
       <div class="card">
         <h2>🧩 1-Click Website Embed Snippet</h2>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Paste onto WordPress, Wix, Squarespace, or Shopify to activate 15-second AI replies.</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Paste this lightweight HTML widget onto WordPress, Wix, Squarespace, or Shopify to activate 15-second AI lead replies on your site.</p>
         <div class="code-box" id="embedSnippet"></div>
         <button type="button" class="btn btn-primary" id="copyEmbedBtn">📋 Copy Embed Code</button>
       </div>
     </section>
 
+    <!-- TAB 4: CRM -->
     <section class="panel" id="tab-crm">
       <div class="card">
         <div class="card-head">
@@ -221,29 +327,41 @@
             <button type="button" class="btn btn-ghost" id="clearCrmBtn">🗑 Clear</button>
           </div>
         </div>
-        <div class="crm-list" id="crmList"><p style="color:var(--muted);font-size:13px;">No leads captured yet.</p></div>
+        <div class="crm-list" id="crmList">
+          <p style="color:var(--muted);font-size:13px;">No leads captured yet. Run a test in the Live AI Engine tab to populate your CRM.</p>
+        </div>
       </div>
     </section>
 
+    <!-- PRICING -->
     <section class="card">
-      <h2>Deploy LeadFlash AI on Your Website</h2>
+      <h2>Deploy LeadFlash AI on Your Business Website</h2>
       <div class="pricing-grid">
         <div class="plan">
           <h3>Managed Pro</h3>
           <div class="price">$49 <span>/month</span></div>
-          <ul><li>✓ Unlimited 15-second omnichannel AI replies</li><li>✓ Hot-lead scoring & instant alerts</li><li>✓ Priority support & monthly tuning</li></ul>
-          <a class="cta-link" style="background:var(--surface-2);color:#fff;" href="mailto:salahelhamouni7@gmail.com?subject=LeadFlash%20AI%20Managed%20Pro">Start Monthly →</a>
+          <ul>
+            <li>✓ Unlimited 15-second omnichannel AI replies</li>
+            <li>✓ Hot-lead scoring & instant owner alerts</li>
+            <li>✓ Priority prompt tuning & ongoing support</li>
+          </ul>
+          <a class="cta-link" style="background:var(--surface-2);color:#fff;" href="mailto:salahelhamouni7@gmail.com?subject=LeadFlash%20AI%20Managed%20Pro%20(%2449/mo)">Start Managed Plan →</a>
         </div>
         <div class="plan featured">
           <h3>Done-For-You Lifetime Install</h3>
           <div class="price">$199 <span>one-time</span></div>
-          <ul><li>✓ Live on your website & calendar in 24 hours</li><li>✓ Serverless—$0/mo software fees</li><li>✓ Custom trained on your services & tone</li></ul>
+          <ul>
+            <li>✓ Live on your website & calendar in 24 hours</li>
+            <li>✓ Serverless architecture—$0/mo software fees</li>
+            <li>✓ Custom trained on your services, pricing & tone</li>
+          </ul>
           <a class="cta-link" href="mailto:salahelhamouni7@gmail.com?subject=Install%20LeadFlash%20AI%20Lifetime%20(%24199)">Get Installed in 24 Hours →</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- AUTH MODAL -->
   <div class="modal-bg" id="authModal">
     <div class="modal">
       <h3 id="modalTitle">Launch Your Free Workspace</h3>
@@ -258,17 +376,19 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyr0CF9HKw64RbJuKh6yOrjSrKJC-5BM7zJKTe0LhEDk0YnkH3UxjVfpcntfeUyi6dp/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbye-xELGGGRd-dj5MKcR63rGxCsl7sWu7la0svM69rrBAc5NNyz4Pc26mkGxGbLRXG0-g/exec";
     let deferredPrompt = null;
-    let currentChannels = { email:"", sms:"", whatsapp:"", voice:"", subject:"" };
+    let currentChannels = { email: "", sms: "", whatsapp: "", voice: "", subject: "" };
     let activeChannel = "email";
 
+    // PWA Install
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
     document.getElementById("installBtn").onclick = () => {
       if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
       else { alert("Install LeadFlash AI as an app: tap your browser menu (⋮ or Share) → 'Add to Home Screen' / 'Install App'."); }
     };
 
+    // Main Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -279,11 +399,12 @@
       };
     });
 
+    // Presets
     const PRESETS = {
-      plumbing: { biz:"Apex Plumbing & Heating", name:"John Miller", link:"https://calendly.com/apex-plumbing", msg:"Hi, my water heater started leaking badly in the basement this morning. Do you have a technician available today for an urgent repair or replacement?" },
-      dental: { biz:"BrightSmile Dental Studio", name:"Sarah Jenkins", link:"https://calendly.com/brightsmile-dental", msg:"Hello, I chipped my front tooth and I'm looking to book an urgent consultation for a veneer or dental implant this week." },
-      roofing: { biz:"Summit Roofing Pros", name:"David Brooks", link:"https://calendly.com/summit-roofing", msg:"Last night's storm tore shingles off our roof and water is dripping in the attic. Need a free emergency inspection ASAP." },
-      realestate: { biz:"Harborview Realty Group", name:"Emily Carter", link:"https://calendly.com/harborview-realty", msg:"We're pre-approved cash buyers relocating next month looking for a 4-bedroom home under $750k. Can we schedule a private tour?" }
+      plumbing: { biz: "Apex Plumbing & Heating", name: "John Miller", link: "https://calendly.com/apex-plumbing", msg: "Hi, my water heater started leaking badly in the basement this morning. Do you have a technician available today for an urgent repair or replacement?" },
+      dental: { biz: "BrightSmile Dental Studio", name: "Sarah Jenkins", link: "https://calendly.com/brightsmile-dental", msg: "Hello, I chipped my front tooth and I'm looking to book an urgent consultation for a veneer or dental implant this week." },
+      roofing: { biz: "Summit Roofing Pros", name: "David Brooks", link: "https://calendly.com/summit-roofing", msg: "Last night's storm tore shingles off our roof and water is dripping in the attic. Need a free emergency inspection ASAP." },
+      realestate: { biz: "Harborview Realty Group", name: "Emily Carter", link: "https://calendly.com/harborview-realty", msg: "We're pre-approved cash buyers relocating next month looking for a 4-bedroom home under $750k. Can we schedule a private tour?" }
     };
     document.querySelectorAll(".preset").forEach(btn => {
       btn.onclick = () => {
@@ -295,15 +416,20 @@
       };
     });
 
+    // Voice-to-Lead (Web Speech API)
     const micBtn = document.getElementById("micBtn");
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRec) {
-      const rec = new SpeechRec(); rec.lang = "en-US";
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
       micBtn.onclick = () => { micBtn.classList.add("recording"); micBtn.textContent = "🔴 Listening..."; rec.start(); };
       rec.onresult = (ev) => { document.getElementById("message").value = ev.results[0][0].transcript; };
       rec.onend = () => { micBtn.classList.remove("recording"); micBtn.textContent = "🎙️ Speak Lead"; };
-    } else { micBtn.style.display = "none"; }
+    } else {
+      micBtn.style.display = "none";
+    }
 
+    // Auth Modal
     const modal = document.getElementById("authModal");
     document.getElementById("loginOpenBtn").onclick = () => { document.getElementById("modalTitle").textContent = "Log in to LeadFlash AI"; modal.classList.add("open"); };
     document.getElementById("signupOpenBtn").onclick = () => { document.getElementById("modalTitle").textContent = "Launch Your Free Workspace"; modal.classList.add("open"); };
@@ -324,12 +450,18 @@
     }
     document.getElementById("authForm").onsubmit = (e) => {
       e.preventDefault();
-      localStorage.setItem("lf_user", JSON.stringify({ name:document.getElementById("authName").value.trim(), biz:document.getElementById("authBiz").value.trim(), email:document.getElementById("authEmail").value.trim() }));
-      modal.classList.remove("open"); applyAuth();
+      localStorage.setItem("lf_user", JSON.stringify({
+        name: document.getElementById("authName").value.trim(),
+        biz: document.getElementById("authBiz").value.trim(),
+        email: document.getElementById("authEmail").value.trim()
+      }));
+      modal.classList.remove("open");
+      applyAuth();
     };
     document.getElementById("logoutBtn").onclick = () => { localStorage.removeItem("lf_user"); applyAuth(); };
     applyAuth();
 
+    // Lead Intelligence Scorer
     function analyzeLead(msg) {
       const m = msg.toLowerCase();
       let score = 68;
@@ -343,15 +475,26 @@
       return { score, estVal };
     }
 
+    // Channel Switcher
     function renderChannel(ch) {
       activeChannel = ch;
       document.querySelectorAll(".ch-btn").forEach(b => b.classList.toggle("active", b.dataset.ch === ch));
       const waBtn = document.getElementById("waLaunchBtn");
       waBtn.style.display = ch === "whatsapp" ? "inline-block" : "none";
-      if (ch === "email") { document.getElementById("chTitle").textContent = "Subject: " + currentChannels.subject; document.getElementById("chContent").textContent = currentChannels.email; }
-      else if (ch === "sms") { document.getElementById("chTitle").textContent = "Instant SMS Auto-Text"; document.getElementById("chContent").textContent = currentChannels.sms; }
-      else if (ch === "whatsapp") { document.getElementById("chTitle").textContent = "WhatsApp Instant Follow-Up"; document.getElementById("chContent").textContent = currentChannels.whatsapp; waBtn.href = "https://wa.me/?text=" + encodeURIComponent(currentChannels.whatsapp); }
-      else { document.getElementById("chTitle").textContent = "20-Second Voicemail Drop Script"; document.getElementById("chContent").textContent = currentChannels.voice; }
+      if (ch === "email") {
+        document.getElementById("chTitle").textContent = "Subject: " + currentChannels.subject;
+        document.getElementById("chContent").textContent = currentChannels.email;
+      } else if (ch === "sms") {
+        document.getElementById("chTitle").textContent = "Instant SMS Auto-Text (160-char optimized)";
+        document.getElementById("chContent").textContent = currentChannels.sms;
+      } else if (ch === "whatsapp") {
+        document.getElementById("chTitle").textContent = "WhatsApp Instant Follow-Up";
+        document.getElementById("chContent").textContent = currentChannels.whatsapp;
+        waBtn.href = "https://wa.me/?text=" + encodeURIComponent(currentChannels.whatsapp);
+      } else {
+        document.getElementById("chTitle").textContent = "20-Second Voicemail Drop Script";
+        document.getElementById("chContent").textContent = currentChannels.voice;
+      }
     }
     document.querySelectorAll(".ch-btn").forEach(b => b.onclick = () => renderChannel(b.dataset.ch));
     document.getElementById("copyChBtn").onclick = () => {
@@ -361,46 +504,88 @@
       setTimeout(() => document.getElementById("copyChBtn").textContent = "📋 Copy Message", 1500);
     };
 
+    // CRM & KPIs
     function renderCRM() {
       const logs = JSON.parse(localStorage.getItem("lf_crm") || "[]");
       document.getElementById("kpiCount").textContent = logs.length;
-      document.getElementById("kpiHot").textContent = logs.filter(l => l.score >= 80).length;
-      document.getElementById("kpiValue").textContent = "$" + logs.reduce((s, l) => s + (l.estVal || 0), 0).toLocaleString();
+      const hot = logs.filter(l => l.score >= 80).length;
+      document.getElementById("kpiHot").textContent = hot;
+      const totalVal = logs.reduce((s, l) => s + (l.estVal || 0), 0);
+      document.getElementById("kpiValue").textContent = "$" + totalVal.toLocaleString();
       if (logs.length) {
-        document.getElementById("kpiSpeed").textContent = (logs.reduce((s, l) => s + parseFloat(l.time), 0) / logs.length).toFixed(1) + "s";
+        const avg = (logs.reduce((s, l) => s + parseFloat(l.time), 0) / logs.length).toFixed(1);
+        document.getElementById("kpiSpeed").textContent = avg + "s";
         document.getElementById("crmList").innerHTML = logs.map(l =>
-          `<div class="crm-item"><div><strong>${l.name}</strong> • ${l.business}<br/><span style="font-size:12px;color:var(--muted);">${l.subject}</span></div><div style="display:flex;gap:8px;align-items:center;"><span class="score-pill">🔥 ${l.score}/100</span><span style="color:#fbbf24;font-weight:700;font-size:13px;">$${l.estVal}</span><span style="color:#34d399;font-weight:700;font-size:12px;">⚡ ${l.time}s</span></div></div>`
+          `<div class="crm-item">
+            <div><strong>${l.name}</strong> • ${l.business}<br/><span style="font-size:12px;color:var(--muted);">${l.subject}</span></div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="score-pill">🔥 ${l.score}/100</span>
+              <span style="color:#fbbf24;font-weight:700;font-size:13px;">$${l.estVal}</span>
+              <span style="color:#34d399;font-weight:700;font-size:12px;">⚡ ${l.time}s</span>
+            </div>
+          </div>`
         ).join("");
-      } else { document.getElementById("crmList").innerHTML = '<p style="color:var(--muted);font-size:13px;">No leads captured yet.</p>'; }
+      } else {
+        document.getElementById("crmList").innerHTML = '<p style="color:var(--muted);font-size:13px;">No leads captured yet. Run a test in the Live AI Engine tab to populate your CRM.</p>';
+      }
     }
     renderCRM();
 
     document.getElementById("exportCsvBtn").onclick = () => {
       const logs = JSON.parse(localStorage.getItem("lf_crm") || "[]");
       if (!logs.length) return alert("No leads to export yet.");
-      const csv = "Name,Business,Score,EstValue,ResponseTimeSec,Subject\n" + logs.map(l => `"${l.name}","${l.business}",${l.score},${l.estVal},${l.time},"${(l.subject||"").replace(/"/g,'""')}"`).join("\n");
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv" })); a.download = "leadflash_leads.csv"; a.click();
+      const csv = "Name,Business,Score,EstValue,ResponseTimeSec,Subject\n" +
+        logs.map(l => `"${l.name}","${l.business}",${l.score},${l.estVal},${l.time},"${(l.subject || "").replace(/"/g,'""')}"`).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "leadflash_leads.csv";
+      a.click();
     };
     document.getElementById("clearCrmBtn").onclick = () => { localStorage.removeItem("lf_crm"); renderCRM(); };
 
+    // ROI Calculator
     function updateROI() {
-      const leads = +document.getElementById("rLeads").value, job = +document.getElementById("rJob").value, hrs = +document.getElementById("rHours").value;
+      const leads = +document.getElementById("rLeads").value;
+      const job = +document.getElementById("rJob").value;
+      const hrs = +document.getElementById("rHours").value;
       document.getElementById("rLeadsVal").textContent = leads + " leads/mo";
       document.getElementById("rJobVal").textContent = "$" + job.toLocaleString();
       document.getElementById("rHoursVal").textContent = hrs + (hrs === 1 ? " hour" : " hours");
-      const lost = Math.round(leads * 0.25 * Math.min(0.45, 0.12 + hrs * 0.014) * job);
+      const leakRate = Math.min(0.45, 0.12 + hrs * 0.014);
+      const lost = Math.round(leads * 0.25 * leakRate * job);
       const gain = Math.round(lost * 0.65);
       document.getElementById("roiLost").textContent = "$" + lost.toLocaleString() + "/mo";
       document.getElementById("roiGain").textContent = "+$" + gain.toLocaleString() + "/mo";
       document.getElementById("roiPayback").textContent = gain > 0 ? Math.max(1, Math.round(199 / (gain / 30))) + " days" : "1 Job";
     }
-    ["rLeads","rJob","rHours"].forEach(id => document.getElementById(id).oninput = updateROI);
+    ["rLeads", "rJob", "rHours"].forEach(id => document.getElementById(id).oninput = updateROI);
     updateROI();
 
+    // Embed Generator
     function updateEmbed() {
       const biz = document.getElementById("business").value.trim() || "Your Business";
       const link = document.getElementById("bookingLink").value.trim() || "https://calendly.com/your-link";
-      document.getElementById("embedSnippet").textContent = `<form id="lf-widget" style="max-width:420px;font-family:sans-serif;display:grid;gap:8px;">\n  <input name="name" placeholder="Your Name" required style="padding:10px;border:1px solid #ccc;border-radius:6px;" />\n  <input name="email" type="email" placeholder="Your Email" required style="padding:10px;border:1px solid #ccc;border-radius:6px;" />\n  <textarea name="message" placeholder="How can we help?" required style="padding:10px;border:1px solid #ccc;border-radius:6px;"></textarea>\n  <button type="submit" style="padding:12px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:700;">Get Instant Quote</button>\n</form>\n<script>\ndocument.getElementById("lf-widget").onsubmit = async (e) => {\n  e.preventDefault();\n  const f = Object.fromEntries(new FormData(e.target));\n  await fetch("${API_URL}", { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({...f, business:"${biz}", bookingLink:"${link}", sendRealEmail:true}) });\n  alert("Thanks! Check your inbox for our instant reply.");\n  e.target.reset();\n};\n<\/script>`;
+      const code = `<!-- LeadFlash AI 15-Second Auto-Responder Widget -->
+<form id="lf-widget" style="max-width:420px;font-family:sans-serif;display:grid;gap:8px;">
+  <input name="name" placeholder="Your Name" required style="padding:10px;border:1px solid #ccc;border-radius:6px;" />
+  <input name="email" type="email" placeholder="Your Email" required style="padding:10px;border:1px solid #ccc;border-radius:6px;" />
+  <textarea name="message" placeholder="How can we help?" required style="padding:10px;border:1px solid #ccc;border-radius:6px;"></textarea>
+  <button type="submit" style="padding:12px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Get Instant Quote</button>
+</form>
+<script>
+document.getElementById("lf-widget").onsubmit = async (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  await fetch("${API_URL}", {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ ...f, business: "${biz}", bookingLink: "${link}", sendRealEmail: true })
+  });
+  alert("Thanks! Check your inbox—we just sent your instant response.");
+  e.target.reset();
+};
+<\/script>`;
+      document.getElementById("embedSnippet").textContent = code;
     }
     document.getElementById("copyEmbedBtn").onclick = () => {
       navigator.clipboard.writeText(document.getElementById("embedSnippet").textContent);
@@ -408,11 +593,17 @@
       setTimeout(() => document.getElementById("copyEmbedBtn").textContent = "📋 Copy Embed Code", 1500);
     };
 
+    // Submit Live AI Request
     document.getElementById("leadForm").onsubmit = async (e) => {
       e.preventDefault();
-      const btn = document.getElementById("submitBtn"), errBox = document.getElementById("errBox"), resultWrap = document.getElementById("resultWrap");
-      errBox.style.display = "none"; btn.disabled = true; btn.textContent = "⚡ Analyzing Lead & Generating Omnichannel Replies...";
+      const btn = document.getElementById("submitBtn");
+      const errBox = document.getElementById("errBox");
+      const resultWrap = document.getElementById("resultWrap");
+      errBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "⚡ Analyzing Lead & Generating Omnichannel Replies...";
       const t0 = performance.now();
+
       try {
         const payload = {
           business: document.getElementById("business").value.trim(),
@@ -422,33 +613,45 @@
           message: document.getElementById("message").value.trim(),
           sendRealEmail: document.getElementById("sendRealEmail").checked
         };
-        const res = await fetch(API_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) });
+
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
         const data = await res.json();
         const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
         if (!data.ok) throw new Error(data.error || "API error");
+
         const intel = analyzeLead(payload.message);
         currentChannels = {
           subject: data.subject,
           email: data.body,
-          sms: `Hi ${payload.name}, this is ${payload.business}! Just saw your urgent request & sent full details to your inbox. Book fastest here: ${payload.bookingLink || "Reply YES"}`,
+          sms: `Hi ${payload.name}, this is ${payload.business}! Just saw your urgent request & sent full details to your inbox. Grab the fastest slot here: ${payload.bookingLink || "Reply YES to book"}`,
           whatsapp: `Hi ${payload.name} 👋 Thanks for reaching out to *${payload.business}*! We saw your message right away and can help. Book your priority slot here: ${payload.bookingLink || "Reply here anytime"}`,
-          voice: `"Hey ${payload.name}, this is ${payload.business} calling right back about your request. I just texted and emailed you our earliest opening—tap that link or call me back anytime!"`
+          voice: `"Hey ${payload.name}, this is ${payload.business} calling right back about your request. I just texted and emailed you our earliest opening—tap that link or call me back anytime so we can get this taken care of today!"`
         };
+
         document.getElementById("intelSpeed").textContent = "⚡ " + elapsed + "s";
         document.getElementById("intelScore").textContent = `🔥 ${intel.score}/100`;
         document.getElementById("intelValue").textContent = "~$" + intel.estVal.toLocaleString();
         document.getElementById("intelStatus").textContent = payload.sendRealEmail && payload.email ? "Sent to Inbox ✅" : "Ready to Send ✅";
+
         renderChannel("email");
         resultWrap.style.display = "block";
+
         const logs = JSON.parse(localStorage.getItem("lf_crm") || "[]");
-        logs.unshift({ name:payload.name, business:payload.business, subject:data.subject, score:intel.score, estVal:intel.estVal, time:elapsed });
+        logs.unshift({ name: payload.name, business: payload.business, subject: data.subject, score: intel.score, estVal: intel.estVal, time: elapsed });
         localStorage.setItem("lf_crm", JSON.stringify(logs.slice(0, 25)));
         renderCRM();
       } catch (err) {
-        errBox.textContent = "Error: " + err.message; errBox.style.display = "block";
-      } finally { btn.disabled = false; btn.textContent = "⚡ Fire 15-Second Omnichannel AI Response"; }
+        errBox.textContent = "Error: " + err.message;
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "⚡ Fire 15-Second Omnichannel AI Response";
+      }
     };
   </script>
 </body>
 </html>
-
