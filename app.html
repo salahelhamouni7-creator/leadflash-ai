@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadFlash AI — Cloud SaaS Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- AUTH VIEW -->
+  <div id="auth-view" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <a href="./index.html" class="text-xl font-bold tracking-tight text-white">⚡ LeadFlash <span class="text-emerald-400">AI</span></a>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Live SaaS</span>
+      </div>
+      <h1 id="auth-title" class="text-2xl font-bold text-white mb-1">Create your free account</h1>
+      <p id="auth-sub" class="text-sm text-slate-400 mb-6">5 free real automated lead responses + 24/7 webhook & cloud CRM. No credit card required.</p>
+
+      <div id="auth-error" class="hidden mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"></div>
+
+      <form id="auth-form" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Work Email</label>
+          <input id="auth-email" type="email" required placeholder="you@company.com"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Password (min 6 characters)</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <button id="auth-submit" type="submit"
+          class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
+          Start Free Trial
+        </button>
+      </form>
+
+      <div class="mt-5 text-center text-sm text-slate-400">
+        <span id="auth-toggle-text">Already have an account?</span>
+        <button id="auth-toggle-btn" type="button" class="text-emerald-400 font-semibold ml-1 hover:underline">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP VIEW -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col">
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <a href="./index.html" class="text-lg font-bold text-white">⚡ LeadFlash <span class="text-emerald-400">AI</span></a>
+          <span id="plan-badge" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">FREE · 0/5</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="user-email-label" class="text-xs text-slate-400 hidden sm:inline"></span>
+          <button id="logout-btn" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Log Out</button>
+        </div>
+      </div>
+      <nav class="max-w-6xl mx-auto px-4 flex gap-2 overflow-x-auto pb-2 text-sm">
+        <button data-tab="command" class="tab-btn px-3.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold whitespace-nowrap">⚡ Command Center</button>
+        <button data-tab="crm" class="tab-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">📊 Cloud CRM</button>
+        <button data-tab="webhook" class="tab-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">🔗 24/7 Webhook & Widget</button>
+        <button data-tab="settings" class="tab-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">⚙️ Business Settings</button>
+      </nav>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto p-4 flex-1">
+      <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-sm shadow-xl"></div>
+
+      <!-- TAB 1: COMMAND CENTER -->
+      <section id="tab-command" class="tab-panel grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <h2 class="text-lg font-bold text-white mb-1">Live Speed-to-Lead Automation</h2>
+          <p class="text-xs text-slate-400 mb-4">Triggers your real 24/7 cloud server: generates AI responses, sends real Email (+ Twilio SMS if connected), and saves to PostgreSQL CRM.</p>
+
+          <form id="lead-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Lead Name *</label>
+                <input id="l-name" required placeholder="Sarah Miller"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Lead Email (receives real email)</label>
+                <input id="l-email" type="email" placeholder="sarah@example.com"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Lead Phone (optional — Twilio SMS)</label>
+              <input id="l-phone" placeholder="+15552345678"
+                class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">What do they need? *</label>
+              <textarea id="l-service" required rows="3" placeholder="Storm damaged my roof last night, need an urgent inspection and estimate."
+                class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"></textarea>
+            </div>
+            <button id="run-lead-btn" type="submit"
+              class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+              ⚡ Run Live Automation Now
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-white">Live Server Output</h2>
+            <span id="out-meta" class="text-xs text-emerald-400">Ready</span>
+          </div>
+          <div id="out-empty" class="text-sm text-slate-500 py-12 text-center border border-dashed border-slate-800 rounded-xl">
+            Submit a test lead on the left to watch your live cloud server reply in seconds.
+          </div>
+          <div id="out-box" class="hidden space-y-3 text-sm">
+            <div id="out-badges" class="flex flex-wrap gap-2 text-xs"></div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold text-emerald-400">EMAIL RESPONSE</span>
+                <button onclick="copyEl('out-email')" class="text-xs text-slate-400 hover:text-white">Copy</button>
+              </div>
+              <div id="out-subject" class="font-semibold text-white mb-1"></div>
+              <pre id="out-email" class="whitespace-pre-wrap text-slate-300 font-sans text-xs"></pre>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold text-sky-400">SMS (UNDER 160 CHARS)</span>
+                <button onclick="copyEl('out-sms')" class="text-xs text-slate-400 hover:text-white">Copy</button>
+              </div>
+              <p id="out-sms" class="text-slate-300 text-xs"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold text-green-400">WHATSAPP</span>
+                <button onclick="copyEl('out-wa')" class="text-xs text-slate-400 hover:text-white">Copy</button>
+              </div>
+              <p id="out-wa" class="text-slate-300 text-xs"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold text-amber-400">3-DAY FOLLOW-UP DRIP</span>
+                <button onclick="copyEl('out-drip')" class="text-xs text-slate-400 hover:text-white">Copy</button>
+              </div>
+              <pre id="out-drip" class="whitespace-pre-wrap text-slate-300 font-sans text-xs"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CLOUD CRM -->
+      <section id="tab-crm" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <div class="text-xs text-slate-400">Total Cloud Leads</div>
+            <div id="kpi-count" class="text-2xl font-bold text-white mt-1">0</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <div class="text-xs text-slate-400">Est. Pipeline Value</div>
+            <div id="kpi-value" class="text-2xl font-bold text-emerald-400 mt-1">$0</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <div class="text-xs text-slate-400">Avg Speed-to-Lead</div>
+            <div id="kpi-speed" class="text-2xl font-bold text-sky-400 mt-1">0s</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-center">
+            <button id="export-csv-btn" class="w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700">⬇ Export CSV</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-3">Lead</th>
+                <th class="p-3">Service</th>
+                <th class="p-3">Delivery</th>
+                <th class="p-3">Est. Value</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Action</th>
+              </tr>
+            </thead>
+            <tbody id="crm-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: WEBHOOK & WIDGET -->
+      <section id="tab-webhook" class="tab-panel hidden space-y-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <h2 class="text-lg font-bold text-white mb-1">Your Live 24/7 Webhook URL</h2>
+          <p class="text-xs text-slate-400 mb-3">Paste this URL into Zapier, Make, Facebook Lead Ads, or your website form to trigger instant 24/7 AI replies.</p>
+          <div class="flex gap-2">
+            <input id="webhook-url-input" readonly class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-emerald-400 font-mono" />
+            <button onclick="copyInput('webhook-url-input')" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Copy</button>
+          </div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-lg font-bold text-white">Embeddable Website Lead Form</h2>
+            <button onclick="copyEl('widget-code')" class="px-3 py-1 rounded-lg bg-slate-800 text-xs text-emerald-400">Copy HTML</button>
+          </div>
+          <pre id="widget-code" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 overflow-x-auto"></pre>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS -->
+      <section id="tab-settings" class="tab-panel hidden max-w-2xl">
+        <form id="settings-form" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <h2 class="text-lg font-bold text-white">Business Profile & Automation Settings</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Business Name</label>
+              <input id="s-biz" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Industry</label>
+              <select id="s-ind" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                <option value="roofing">Roofing & Storm Repair</option>
+                <option value="dental">Cosmetic Dentistry</option>
+                <option value="medspa">MedSpa & Aesthetics</option>
+                <option value="plumbing">Emergency Plumbing / HVAC</option>
+                <option value="solar">Solar Installation</option>
+                <option value="realestate">Real Estate</option>
+                <option value="general">General Local Service</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Booking Link (Calendly / Cal.com)</label>
+              <input id="s-book" placeholder="https://calendly.com/your-team" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Alert Notification Email</label>
+              <input id="s-notif" type="email" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800">
+            <h3 class="text-sm font-bold text-white mb-2">Optional: Real SMS via Twilio (Bring Your Own Key)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="s-tsid" placeholder="Account SID (AC...)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <input id="s-ttok" type="password" placeholder="Auth Token" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <input id="s-tfrom" placeholder="+15550001111" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+            </div>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">
+            Save Cloud Settings
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://necjbbajekwxrrishikc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_INHx6W0ZGFwThhnqqL6UzA_d9piBcUS";
+    const WEBHOOK_BASE = `${SUPABASE_URL}/functions/v1/lead-webhook`;
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    let currentUser = null;
+    let currentProfile = null;
+    let leadsCache = [];
+    let isSignUp = true;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3500);
+    }
+
+    window.copyEl = (id) => {
+      navigator.clipboard.writeText(document.getElementById(id).textContent);
+      showToast("Copied to clipboard!");
+    };
+    window.copyInput = (id) => {
+      navigator.clipboard.writeText(document.getElementById(id).value);
+      showToast("Webhook URL copied!");
+    };
+
+    document.getElementById("auth-toggle-btn").addEventListener("click", () => {
+      isSignUp = !isSignUp;
+      document.getElementById("auth-title").textContent = isSignUp ? "Create your free account" : "Welcome back";
+      document.getElementById("auth-submit").textContent = isSignUp ? "Start Free Trial" : "Sign In";
+      document.getElementById("auth-toggle-text").textContent = isSignUp ? "Already have an account?" : "New to LeadFlash AI?";
+      document.getElementById("auth-toggle-btn").textContent = isSignUp ? "Sign In" : "Create Free Account";
+      document.getElementById("auth-error").classList.add("hidden");
+    });
+
+    document.getElementById("auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const errBox = document.getElementById("auth-error");
+      errBox.classList.add("hidden");
+
+      const { error } = isSignUp
+        ? await sb.auth.signUp({ email, password })
+        : await sb.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        errBox.textContent = error.message;
+        errBox.classList.remove("hidden");
+      } else {
+        await initSession();
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      location.reload();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.className = "tab-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap";
+        });
+        btn.className = "tab-btn px-3.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold whitespace-nowrap";
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    async function loadProfileAndLeads() {
+      const { data: prof } = await sb.from("profiles").select("*").eq("id", currentUser.id).single();
+      currentProfile = prof || { business_name: "My Business", industry: "roofing", plan: "free", leads_used: 0, leads_limit: 5, webhook_secret: "" };
+
+      const { data: leads } = await sb.from("leads").select("*").order("created_at", { ascending: false });
+      leadsCache = leads || [];
+
+      document.getElementById("user-email-label").textContent = currentUser.email;
+      const planLabel = currentProfile.plan === "free"
+        ? `FREE · ${currentProfile.leads_used || leadsCache.length}/${currentProfile.leads_limit} leads`
+        : `${currentProfile.plan.toUpperCase()} · Active`;
+      document.getElementById("plan-badge").textContent = planLabel;
+
+      document.getElementById("s-biz").value = currentProfile.business_name || "";
+      document.getElementById("s-ind").value = currentProfile.industry || "roofing";
+      document.getElementById("s-book").value = currentProfile.booking_url || "";
+      document.getElementById("s-notif").value = currentProfile.notification_email || currentUser.email;
+      document.getElementById("s-tsid").value = currentProfile.twilio_sid || "";
+      document.getElementById("s-ttok").value = currentProfile.twilio_token || "";
+      document.getElementById("s-tfrom").value = currentProfile.twilio_from || "";
+
+      const whUrl = `${WEBHOOK_BASE}?uid=${currentUser.id}&key=${currentProfile.webhook_secret || ""}`;
+      document.getElementById("webhook-url-input").value = whUrl;
+      document.getElementById("widget-code").textContent = `<form id="lf-form">
+  <input name="lead_name" placeholder="Your Name" required />
+  <input name="lead_email" type="email" placeholder="Your Email" required />
+  <input name="lead_phone" placeholder="Phone (optional)" />
+  <textarea name="service_needed" placeholder="How can we help?" required></textarea>
+  <button type="submit">Get Instant Quote</button>
+</form>
+<script>
+document.getElementById("lf-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  await fetch("${whUrl}", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data) });
+  alert("Thanks! Check your email/phone — we just sent your instant response.");
+  e.target.reset();
+};
+<\/script>`;
+
+      renderCRM();
+    }
+
+    function renderCRM() {
+      const totalVal = leadsCache.reduce((s, l) => s + (Number(l.est_value) || 0), 0);
+      const avgMs = leadsCache.length ? Math.round(leadsCache.reduce((s, l) => s + (Number(l.response_ms) || 0), 0) / leadsCache.length) : 0;
+      document.getElementById("kpi-count").textContent = leadsCache.length;
+      document.getElementById("kpi-value").textContent = "$" + totalVal.toLocaleString();
+      document.getElementById("kpi-speed").textContent = (avgMs / 1000).toFixed(1) + "s";
+
+      const tbody = document.getElementById("crm-tbody");
+      if (!leadsCache.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">No leads yet. Run your first live test in Command Center!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = leadsCache.map((l) => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="p-3"><div class="font-semibold text-white">${l.lead_name}</div><div class="text-slate-400">${l.lead_email || l.lead_phone || ""}</div></td>
+          <td class="p-3 max-w-xs truncate text-slate-300">${l.service_needed}</td>
+          <td class="p-3">${l.email_sent ? "📧 Sent" : "📧 Ready"} ${l.sms_sent ? "· 📱 Sent" : ""}</td>
+          <td class="p-3 font-bold text-emerald-400">$${Number(l.est_value || 0).toLocaleString()}</td>
+          <td class="p-3">
+            <select onchange="updateLeadStatus('${l.id}', this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white">
+              ${["new","replied","booked","won","lost"].map((st) => `<option value="${st}" ${l.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </td>
+          <td class="p-3"><button onclick="deleteLead('${l.id}')" class="text-rose-400 hover:underline">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.updateLeadStatus = async (id, status) => {
+      await sb.from("leads").update({ status }).eq("id", id);
+      showToast("Status updated!");
+      await loadProfileAndLeads();
+    };
+
+    window.deleteLead = async (id) => {
+      await sb.from("leads").delete().eq("id", id);
+      showToast("Lead deleted");
+      await loadProfileAndLeads();
+    };
+
+    document.getElementById("settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { error } = await sb.from("profiles").update({
+        business_name: document.getElementById("s-biz").value.trim(),
+        industry: document.getElementById("s-ind").value,
+        booking_url: document.getElementById("s-book").value.trim(),
+        notification_email: document.getElementById("s-notif").value.trim(),
+        twilio_sid: document.getElementById("s-tsid").value.trim(),
+        twilio_token: document.getElementById("s-ttok").value.trim(),
+        twilio_from: document.getElementById("s-tfrom").value.trim(),
+      }).eq("id", currentUser.id);
+      showToast(error ? error.message : "Cloud settings saved!");
+      await loadProfileAndLeads();
+    });
+
+    document.getElementById("lead-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("run-lead-btn");
+      btn.disabled = true;
+      btn.textContent = "⚡ Running Live Cloud Server...";
+
+      try {
+        const res = await fetch(`${WEBHOOK_BASE}?uid=${encodeURIComponent(currentUser.id)}&key=${encodeURIComponent(currentProfile.webhook_secret)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            lead_name: document.getElementById("l-name").value.trim(),
+            lead_email: document.getElementById("l-email").value.trim(),
+            lead_phone: document.getElementById("l-phone").value.trim(),
+            service_needed: document.getElementById("l-service").value.trim(),
+            source: "dashboard",
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || "Server error");
+        } else {
+          document.getElementById("out-empty").classList.add("hidden");
+          document.getElementById("out-box").classList.remove("hidden");
+          document.getElementById("out-meta").textContent = `Replied in ${(data.response_ms / 1000).toFixed(2)}s · Score ${data.lead_score}`;
+          document.getElementById("out-badges").innerHTML = `
+            <span class="px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">☁️ Saved to PostgreSQL</span>
+            <span class="px-2 py-1 rounded-lg ${data.email_sent ? "bg-emerald-500/10 text-emerald-400" : "bg-slate-800 text-slate-400"}">${data.email_sent ? "📧 Real Email Sent" : "📧 Email Drafted"}</span>
+            <span class="px-2 py-1 rounded-lg ${data.sms_sent ? "bg-sky-500/10 text-sky-400" : "bg-slate-800 text-slate-400"}">${data.sms_sent ? "📱 Real SMS Sent" : "📱 SMS Ready (Add Twilio)"}</span>
+          `;
+          document.getElementById("out-subject").textContent = data.ai.ai_email_subject;
+          document.getElementById("out-email").textContent = data.ai.ai_email_body;
+          document.getElementById("out-sms").textContent = data.ai.ai_sms_body;
+          document.getElementById("out-wa").textContent = data.ai.ai_whatsapp_body;
+          document.getElementById("out-drip").textContent = `Day 1: ${data.ai.ai_drip_day1}\n\nDay 2: ${data.ai.ai_drip_day2}\n\nDay 3: ${data.ai.ai_drip_day3}`;
+          showToast("Live automation succeeded!");
+          await loadProfileAndLeads();
+        }
+      } catch (err) {
+        showToast("Network error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "⚡ Run Live Automation Now";
+      }
+    });
+
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      const rows = [["Name","Email","Phone","Service","Score","Value","Status"], ...leadsCache.map(l => [l.lead_name, l.lead_email, l.lead_phone, l.service_needed, l.lead_score, l.est_value, l.status])];
+      const csv = rows.map(r => r.map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "leadflash-crm.csv";
+      a.click();
+    });
+
+    async function initSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        currentUser = session.user;
+        document.getElementById("auth-view").classList.add("hidden");
+        document.getElementById("app-view").classList.remove("hidden");
+        await loadProfileAndLeads();
+      } else {
+        document.getElementById("auth-view").classList.remove("hidden");
+        document.getElementById("app-view").classList.add("hidden");
+      }
+    }
+
+    initSession();
+  </script>
+</body>
+</html>
