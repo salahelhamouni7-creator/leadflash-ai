@@ -19,4 +19,4 @@ jobs:
       - name: Deploy lead-webhook
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: supabase functions deploy lead-webhook --project-ref necjbbajekwxrrishikc --no-verify-jwt
+        run: supabase functions deploy lead-webhook --project-ref necjbbajekwxrrishikc --no-verify-jwt --yes
