@@ -1676,7 +1676,63 @@
 <!-- ===== End LeadFlash AI SEO Hub ===== -->
 
 
-  <a href="./app.html" style="position:fixed;bottom:20px;left:20px;z-index:9999;background:linear-gradient(135deg,#10b981,#059669);color:#022c22;font-weight:800;font-size:14px;padding:12px 20px;border-radius:999px;box-shadow:0 10px 25px rgba(16,185,129,0.45);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:system-ui,sans-serif;">⚡ Launch Cloud App (5 Free Leads) →</a>
+  <a id="lf-float-app" href="./app.html" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:linear-gradient(135deg,#10b981,#059669);color:#022c22;font-weight:700;font-size:12px;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(16,185,129,0.38);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-family:system-ui,sans-serif;">⚡ Launch App →</a>
+<script>
+(function(){
+  function linkToApp(el){
+    if(!el || el.id==="lf-float-app") return;
+    const clone = el.cloneNode(true);
+    clone.removeAttribute("onclick");
+    if(clone.tagName==="A"){ clone.setAttribute("href","./app.html"); }
+    else { clone.addEventListener("click", function(e){ e.preventDefault(); window.location.href="./app.html"; }); }
+    el.parentNode.replaceChild(clone, el);
+  }
+  document.querySelectorAll("header a, header button, nav a, nav button").forEach(function(el){
+    if(/log\s*in|sign\s*in|portal|start|get\s*started|launch/i.test(el.textContent||"")) linkToApp(el);
+  });
+  const firstSec = document.querySelector("section");
+  if(firstSec){
+    firstSec.querySelectorAll("a, button").forEach(function(el){
+      if(/start|get\s*started|launch|try.*free|free\s*trial/i.test(el.textContent||"")) linkToApp(el);
+    });
+  }
+  const hub = document.getElementById("lf-seo-hub");
+  const footer = document.querySelector("footer");
+  if(hub && footer && footer.parentNode){ footer.parentNode.insertBefore(hub, footer); }
+  document.querySelectorAll("section, div").forEach(function(box){
+    const h = box.querySelector(":scope > h2, :scope > h3, :scope > h4, :scope > div");
+    if(h && /before|without\s+leadflash|old\s+way|manual/i.test(h.textContent||"") && box.querySelectorAll("li").length >= 2 && box.querySelectorAll("li").length <= 10){
+      box.querySelectorAll("li").forEach(function(li){
+        const html = li.innerHTML;
+        if(/[\uFFFD\u25A1]|âœ|â|✗|✖/.test(html)){
+          li.innerHTML = html.replace(/([\uFFFD\u25A1]|âœ.?|â.?|✗|✖)/g, '<span style="color:#f43f5e;font-weight:800;">✕</span>');
+        } else {
+          const icon = li.querySelector("span, i, svg");
+          if(icon && !icon.textContent.trim() && icon.tagName !== "SVG"){
+            icon.innerHTML = "✕"; icon.style.color = "#f43f5e"; icon.style.fontWeight = "800";
+          } else if(!/✕|✓|✔|✅|❌/.test(li.textContent.trim().slice(0,3))){
+            li.insertAdjacentHTML("afterbegin", '<span style="color:#f43f5e;font-weight:800;margin-right:6px;">✕</span>');
+          }
+        }
+      });
+    }
+  });
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while((node = walker.nextNode())){
+    let v = node.nodeValue;
+    if(!v) continue;
+    if(v.includes("?brand=")) v = v.replace(/[`*'"]+([?]brand=[a-zA-Z0-9_-]*)[`*'"]+/g, "$1");
+    if(v.includes("\uFFFD")) v = v.replace(/\uFFFD/g, "✕");
+    if(node.parentElement && node.parentElement.closest("#lf-seo-hub, [id*='faq' i], [class*='faq' i]")){
+      v = v.replace(/\b(under|within|in)\s+(30|45|60)\s*(seconds?|secs?|s)\b/gi, "under 15 seconds")
+           .replace(/\b(30|45|60)[-\s]?second\b/gi, "15-second");
+    }
+    if(v !== node.nodeValue) node.nodeValue = v;
+  }
+})();
+</script>
+
 
 </body>
 </html>
